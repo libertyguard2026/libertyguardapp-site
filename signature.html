@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Email signature</title>
+<style>body{margin:0;background:#f4f4f6;font:16px -apple-system,Arial,sans-serif;color:#111}main{max-width:560px;margin:40px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #ddd;border-radius:14px;padding:24px}button{margin-top:20px;font:600 17px -apple-system,Arial;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:14px 22px}
+#ok{margin-left:12px;color:#16a34a;font-weight:600}</style></head><body><main>
+<p>Tap <b>Copy signature</b>, then paste it into the Zoho signature box.</p>
+<div class="card"><div id="sig"><table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.4;color:#111111"><tr><td style="padding:0">Liberty Guard Support<br><a href="mailto:support@libertyguardapp.com" style="color:#2563eb;text-decoration:none">support@libertyguardapp.com</a><br><a href="https://libertyguardapp.com" style="color:#111111;text-decoration:none">libertyguardapp.com</a></td></tr><tr><td style="padding:8px 0 0 0"><img src="https://libertyguardapp.com/email-logo.png" alt="Liberty Guard" width="40" height="40" style="display:block;width:40px;height:40px;border:0"></td></tr></table></div></div>
+<button id="b" type="button">Copy signature</button><span id="ok"></span>
+</main><script>
+document.getElementById('b').onclick=async function(){var el=document.getElementById('sig'),ok=document.getElementById('ok');
+try{var h=new Blob([el.innerHTML],{type:'text/html'}),t=new Blob([el.innerText],{type:'text/plain'});await navigator.clipboard.write([new ClipboardItem({'text/html':h,'text/plain':t})]);ok.textContent='Copied';}
+catch(e){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok.textContent='Copied';}catch(e2){ok.textContent='Selected — tap Copy';}}};
+</script></body></html>
