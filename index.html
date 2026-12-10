@@ -710,11 +710,12 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
     if(document.getElementById('cf-hp').value){return}
     var topic=opts[cur].textContent;btn.disabled=true;er.textContent='';btn.classList.add('go');
     var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
-    Promise.all([fetch('https://formsubmit.co/ajax/support@libertyguardapp.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    var fs=fetch('https://formsubmit.co/ajax/support@libertyguardapp.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:n,email:e,topic:topic,message:m,_subject:'Website message: '+topic,_replyto:e,_template:'table',_captcha:'false'})})
-    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw 0})}),wait(2000)])
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw 0})});
+    Promise.all([Promise.race([fs,wait(5000)]),wait(2000)])
     .then(function(){
-      fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},
+      fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
         body:JSON.stringify({service_id:'service_19rfz2b',template_id:'template_k44ypje',user_id:'yOhoE0_-spxnpeLIA',
           template_params:{name:n,email:e,topic:topic,message:m}})}).catch(function(){});
       f.classList.add('out');return wait(450).then(function(){showOk(n,e,topic)})})
