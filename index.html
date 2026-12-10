@@ -80,6 +80,35 @@ h2{font-size:clamp(28px,3.4vw,34px);font-weight:normal;margin:0 0 12px;text-wrap
 .price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--sep);margin:10px 0 0;padding-top:14px;font-size:14px;color:var(--muted)}
 .price b{font-weight:normal;font-size:22px;color:var(--fg)}.price small{font-size:13px;color:var(--soft)}
 .card.legal{grid-column:1/-1}
+/* Contact form (underline fields, vertical topic scroll, outlined sphere cube) */
+.cf{position:relative;border-radius:30px 30px 30px 8px;background:#0b0a10;border:1px solid #2a2640;padding:26px 24px 24px;overflow:hidden;min-width:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cf-ly{position:absolute;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cf-c1{right:-46px;top:-58px;width:150px;height:174px}.cf-c2{right:22px;top:18px;width:52px;height:60px}
+#cf-form{position:relative;z-index:1;display:grid;gap:18px;min-width:0}
+.cf-ht{font-size:18px;color:var(--fg);margin:0}.cf-hs{font-size:12.5px;color:var(--soft);margin:4px 0 0}
+.cf-fl{position:relative;display:block;padding-top:14px}
+.cf-fl input,.cf-fl textarea{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid #3a3366;border-radius:0;padding:8px 0 9px;color:var(--fg);font:16px var(--font);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .3s}
+.cf-fl textarea{min-height:76px;resize:none}
+.cf-fl span{position:absolute;left:0;top:22px;font-size:14px;color:var(--soft);pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.cf-fl input:focus,.cf-fl textarea:focus{border-bottom-color:#b9a8ff}
+.cf-fl input:focus+span,.cf-fl input:not(:placeholder-shown)+span,.cf-fl textarea:focus+span,.cf-fl textarea:not(:placeholder-shown)+span{top:0;font-size:11.5px;color:#b9a8ff;letter-spacing:.04em}
+.cf-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cf-tp{font-size:11.5px;color:var(--soft);letter-spacing:.04em;margin:0 0 6px}
+.cf-list{position:relative;height:132px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scroll-snap-type:y mandatory;scrollbar-width:none;outline:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 38%,#000 62%,transparent 100%)}
+.cf-list::-webkit-scrollbar{display:none}
+.cf-pad{height:44px}
+.cf-opt{height:44px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:15px;color:#6f6a88;cursor:pointer;white-space:nowrap;-webkit-user-select:none;user-select:none;transition:color .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.cf-opt.on{color:#fff;transform:scale(1.12)}
+.cf-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cf-send{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid #b9a8ff;color:var(--fg);border-radius:999px;padding:6px 6px 6px 18px;font:14px var(--font);cursor:pointer;flex-shrink:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.cf-send:active{transform:scale(.97)}.cf-send[disabled]{opacity:.55;cursor:default}
+.cf-send b{width:34px;height:34px;border-radius:50%;background:#b9a8ff;color:#0b0a10;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cf-send:hover b{transform:translateX(3px)}
+.cf-err{font-size:12.5px;color:#f87171;margin:0}
+.cf-ok{position:relative;z-index:1;padding:40px 2px}.cf-okt{font-size:18px;color:var(--fg);margin:0 0 6px}.cf-oks{font-size:13.5px;color:var(--muted);margin:0}
+@media (max-width:520px){.cf-two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cf,.cf *{transition:none!important}}
+
 /* Parallax containers: outlined sphere-cube back layer, tilt, and left/right gather on scroll */
 #how,#features,#who{overflow-x:clip}
 .pcard{position:relative;overflow:hidden;isolation:isolate;will-change:transform,opacity}
@@ -268,10 +297,28 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
 </div></section>
 
 <section id="contact"><div class="wrap split">
-  <div><h2>Contact us</h2><p class="sub">Questions, partnerships, or joining as a lawyer, law firm or nonprofit, write to us.</p></div>
-  <div class="card">
-    <div class="contact-row"><div><div class="lab">Support and general questions</div><div class="val" id="mail">support@libertyguardapp.com</div></div><button class="copy" type="button" id="copyBtn" aria-live="polite">Copy</button></div>
-    <div class="contact-row"><div><div class="lab">Where we operate</div><div class="val">United States · United Kingdom</div></div></div>
+  <div><h2>Contact us</h2><p class="sub">Questions, partnerships, or joining as a lawyer, law firm or nonprofit, send us a message and our team will reply by email.</p></div>
+  <div class="cf" id="cf">
+    <svg class="cf-ly cf-c1" data-d="-22" viewBox="0 0 100 116" aria-hidden="true"></svg>
+    <svg class="cf-ly cf-c2" data-d="-10" viewBox="0 0 100 116" aria-hidden="true"></svg>
+    <form id="cf-form" novalidate>
+      <div><p class="cf-ht">Send a message</p><p class="cf-hs">We usually reply within 2 business days.</p></div>
+      <div class="cf-two">
+        <label class="cf-fl"><input id="cf-n" name="name" autocomplete="name" placeholder=" "><span>Your name</span></label>
+        <label class="cf-fl"><input id="cf-e" name="email" type="email" autocomplete="email" placeholder=" "><span>Email</span></label>
+      </div>
+      <div><p class="cf-tp" id="cf-tl">Topic</p>
+        <div class="cf-list" id="cf-ls" role="listbox" aria-labelledby="cf-tl" tabindex="0"><div class="cf-pad"></div>
+          <div class="cf-opt on" role="option" aria-selected="true">General question</div>
+          <div class="cf-opt" role="option" aria-selected="false">Partnership</div>
+          <div class="cf-opt" role="option" aria-selected="false">Lawyer or law firm</div>
+          <div class="cf-opt" role="option" aria-selected="false">Nonprofit</div>
+        <div class="cf-pad"></div></div></div>
+      <label class="cf-fl"><textarea id="cf-m" name="message" placeholder=" "></textarea><span>How can we help?</span></label>
+      <input type="text" name="_honey" id="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="cf-row"><p class="cf-err" id="cf-er" role="alert"></p><button class="cf-send" type="submit" id="cf-btn">Send <b aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button></div>
+    </form>
+    <div class="cf-ok" id="cf-ok" hidden><p class="cf-okt">Message sent</p><p class="cf-oks">Thanks for reaching out. We'll reply to your email soon.</p></div>
   </div>
 </div></section>
 
@@ -530,6 +577,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
 <script>
 (function(){
   var b=document.getElementById('copyBtn'),m=document.getElementById('mail');
+  if(!b||!m)return;
   b.addEventListener('click',function(){
     var t=m.textContent;
     function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)}
@@ -586,6 +634,42 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
   window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);
   document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setTimeout(queue,50);setTimeout(queue,800)})});
   update();
+})();
+</script>
+
+<script>
+(function(){
+  var cf=document.getElementById('cf');if(!cf)return;
+  function cube(stroke,sw){var s=20,r=13.2,c=Math.cos(Math.PI/6),pts=[],i,j,k;for(i=0;i<3;i++)for(j=0;j<3;j++)for(k=0;k<3;k++)pts.push([i,j,k]);
+    pts.sort(function(a,b){return(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])});
+    return pts.map(function(p){var x=50+(p[0]-p[1])*c*s,y=58+(p[0]+p[1]-2)*.5*s-(p[2]-1)*s;return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="#0b0a10" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}).join('')}
+  var ly=cf.querySelectorAll('.cf-ly');ly[0].innerHTML=cube('#2a2548',1.1);ly[1].innerHTML=cube('#5b4fa6',2);
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,hold=false,rel;
+  function set(x,y){if(reduce)return;cf.style.transform=(x||y)?'perspective(900px) rotateY('+(x*3).toFixed(2)+'deg) rotateX('+(-y*3).toFixed(2)+'deg)':'';[].forEach.call(ly,function(l){var d=+l.getAttribute('data-d');l.style.transform='translate3d('+(x*d).toFixed(1)+'px,'+(y*d).toFixed(1)+'px,0)'})}
+  cf.addEventListener('pointermove',function(e){if(hold||e.pointerType==='touch'||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)||e.target.closest('.cf-list'))return;var r=cf.getBoundingClientRect();set(Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1)))});
+  cf.addEventListener('pointerleave',function(){set(0,0)});
+  var ls=document.getElementById('cf-ls'),opts=[].slice.call(ls.querySelectorAll('.cf-opt')),H=44,cur=0;
+  function freeze(){hold=true;set(0,0);clearTimeout(rel);rel=setTimeout(function(){hold=false},900)}
+  ['pointerdown','touchstart','wheel','scroll'].forEach(function(ev){ls.addEventListener(ev,freeze,{passive:true})});
+  function mark(){cur=Math.max(0,Math.min(opts.length-1,Math.round(ls.scrollTop/H)));opts.forEach(function(o,k){o.classList.toggle('on',k===cur);o.setAttribute('aria-selected',k===cur?'true':'false')})}
+  ls.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});
+  opts.forEach(function(o,i){o.addEventListener('click',function(){ls.scrollTo({top:i*H,behavior:'smooth'})})});
+  ls.addEventListener('keydown',function(e){var k=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(k){e.preventDefault();ls.scrollTo({top:Math.max(0,Math.min(opts.length-1,cur+k))*H,behavior:'smooth'})}});
+  var f=document.getElementById('cf-form'),er=document.getElementById('cf-er'),btn=document.getElementById('cf-btn');
+  ['cf-n','cf-e','cf-m'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){er.textContent=''})});
+  f.addEventListener('submit',function(ev){ev.preventDefault();
+    var n=document.getElementById('cf-n').value.trim(),e=document.getElementById('cf-e').value.trim(),m=document.getElementById('cf-m').value.trim();
+    if(!n){er.textContent='Enter your name';return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){er.textContent='Enter a valid email address';return}
+    if(!m){er.textContent='Write a message';return}
+    if(document.getElementById('cf-hp').value){return}
+    var topic=opts[cur].textContent;btn.disabled=true;er.textContent='';
+    fetch('https://formsubmit.co/ajax/support@libertyguardapp.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:n,email:e,topic:topic,message:m,_subject:'Website message: '+topic,_replyto:e,_template:'table',_captcha:'false'})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw 0})})
+    .then(function(){f.hidden=true;document.getElementById('cf-ok').hidden=false})
+    .catch(function(){btn.disabled=false;er.textContent="Your message couldn't be sent. Try again, or email support@libertyguardapp.com."});
+  });
 })();
 </script>
 
