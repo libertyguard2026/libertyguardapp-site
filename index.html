@@ -115,6 +115,10 @@ h2{font-size:clamp(28px,3.4vw,34px);font-weight:normal;margin:0 0 12px;text-wrap
 .cf-send:active{transform:scale(.97)}.cf-send[disabled]{opacity:.55;cursor:default}
 .cf-send b{width:34px;height:34px;border-radius:50%;background:#b9a8ff;color:#0b0a10;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .cf-send:hover b{transform:translateX(3px)}
+.cf-send.go{transform:translateX(130%);opacity:0;transition:transform 1.1s cubic-bezier(.45,0,.2,1) .15s,opacity .35s ease .9s}
+.cf-send.go b{transform:translateX(5px)}
+#cf-form{transition:opacity .45s ease}#cf-form.out{opacity:0}
+@media (prefers-reduced-motion:reduce){.cf-send.go{transition:opacity .3s}}
 .cf-err{font-size:12.5px;color:#f87171;margin:0}
 .cf-ok{position:relative;z-index:1;padding:18px 2px 6px;text-align:center}
 .cf-okt{font-size:22px;color:var(--fg);margin:0 0 8px}.cf-oks{font-size:14px;line-height:1.6;color:var(--muted);margin:0 auto;max-width:360px}
@@ -693,23 +697,25 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
   function showOk(n,e,topic){var ok=document.getElementById('cf-ok'),fresh=ok.cloneNode(true);ok.parentNode.replaceChild(fresh,ok);
     fresh.querySelector('#cf-okn').textContent='Thank you, '+n.split(/\s+/)[0];fresh.querySelector('#cf-okt').textContent=topic;fresh.querySelector('#cf-oke').textContent=e;
     f.hidden=true;fresh.hidden=false;
-    fresh.querySelector('#cf-again').addEventListener('click',function(){f.reset();btn.disabled=false;fresh.hidden=true;f.hidden=false;ls.scrollTo({top:0});mark();});}
+    var back=function(){clearTimeout(tm);f.reset();btn.classList.remove('go');btn.disabled=false;f.classList.remove('out');fresh.hidden=true;f.hidden=false;ls.scrollTo({top:0});mark();},tm=setTimeout(back,8000);
+    fresh.querySelector('#cf-again').addEventListener('click',back);}
   f.addEventListener('submit',function(ev){ev.preventDefault();
     var n=document.getElementById('cf-n').value.trim(),e=document.getElementById('cf-e').value.trim(),m=document.getElementById('cf-m').value.trim();
     if(!n){er.textContent='Enter your name';return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){er.textContent='Enter a valid email address';return}
     if(!m){er.textContent='Write a message';return}
     if(document.getElementById('cf-hp').value){return}
-    var topic=opts[cur].textContent;btn.disabled=true;er.textContent='';
-    fetch('https://formsubmit.co/ajax/support@libertyguardapp.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    var topic=opts[cur].textContent;btn.disabled=true;er.textContent='';btn.classList.add('go');
+    var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+    Promise.all([fetch('https://formsubmit.co/ajax/support@libertyguardapp.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:n,email:e,topic:topic,message:m,_subject:'Website message: '+topic,_replyto:e,_template:'table',_captcha:'false'})})
-    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw 0})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw 0})}),wait(1300)])
     .then(function(){
       fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({service_id:'service_19rfz2b',template_id:'template_k44ypje',user_id:'yOhoE0_-spxnpeLIA',
           template_params:{name:n,email:e,topic:topic,message:m}})}).catch(function(){});
-      showOk(n,e,topic)})
-    .catch(function(){btn.disabled=false;er.textContent="Your message couldn't be sent. Try again, or email support@libertyguardapp.com."});
+      f.classList.add('out');return wait(450).then(function(){showOk(n,e,topic)})})
+    .catch(function(){btn.classList.remove('go');btn.disabled=false;er.textContent="Your message couldn't be sent. Try again, or email support@libertyguardapp.com."});
   });
 })();
 </script>
