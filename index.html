@@ -177,10 +177,10 @@ h2{font-size:clamp(28px,3.4vw,34px);font-weight:normal;margin:0 0 12px;text-wrap
 #view-invite-org .hero .inv-form{max-width:460px}
 #view-invite-org .hero .inv-form .btn{width:100%;border-radius:10px;padding:16px;font-size:16px}
 #view-invite-org .hero .inv-form input{padding:15px 16px;font-size:16px}
-#org-info{border-top:1px solid var(--rule);padding-block:80px 8px}
-#org-info .card p{margin:0 0 14px}
-#org-info .card .list{margin:0 0 14px}
-#org-info .card .btn{width:100%;border-radius:10px;padding:15px;font-size:16px;margin-top:8px;cursor:pointer}
+.org-info{border-top:1px solid var(--rule);padding-block:80px 8px}
+.org-info .card p{margin:0 0 14px}
+.org-info .card .list{margin:0 0 14px}
+.org-info .card .btn{width:100%;border-radius:10px;padding:15px;font-size:16px;margin-top:8px;cursor:pointer}
 .invite .inv-step{max-width:560px}
 .invite .inv-step[data-step="3"]{max-width:none}
 .inv-h{font-size:clamp(30px,4.4vw,42px);line-height:1.1;font-weight:normal;margin:10px 0 12px;text-wrap:balance}
@@ -467,18 +467,32 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
     </div>
     <div class="cubebox" aria-hidden="true"><img id="inv-cube" alt=""></div>
   </div>
-  <div id="org-info"><div class="split">
-    <div class="card"><span class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Geographic &amp; Demographic Intelligence</h3>
-      <p>Empowering nonprofit organizations, advocacy groups, and research institutions with meaningful incident data and statistical intelligence.</p>
-      <p>Gain access to detailed geographic and demographic insights across cities, regions, and countries, including:</p>
-      <ul class="list"><li><span class="dot" style="background:var(--lav)"></span>Geographic distribution of reported incidents.</li><li><span class="dot" style="background:var(--lav)"></span>Incident frequency and recurring patterns.</li><li><span class="dot" style="background:var(--lav)"></span>Demographic analysis of affected populations.</li><li><span class="dot" style="background:var(--lav)"></span>Emerging trends and areas of heightened concern.</li><li><span class="dot" style="background:var(--lav)"></span>Regional and national statistical comparisons.</li><li><span class="dot" style="background:var(--lav)"></span>Data-driven insights supporting research, community advocacy, strategic planning, and resource allocation.</li></ul>
-      <p style="margin:0">Liberty Guard aims to help organizations better understand the challenges affecting communities, strengthen advocacy initiatives, and support evidence-informed decision-making.</p>
+  <div class="org-info" data-kind="invite-nonprofit"><div class="split">
+    <div class="card"><span class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Community Impact &amp; Advocacy Intelligence</h3>
+      <p>Empowering nonprofit organizations and advocacy groups with meaningful insights into the social challenges, public safety concerns, and reported incidents affecting communities across the United States and the United Kingdom.</p>
+      <p>Liberty Guard supports organizations in understanding the experiences of affected communities, identifying emerging societal concerns, and strengthening evidence-informed advocacy initiatives.</p>
+      <p>Access valuable insights to support:</p>
+      <ul class="list" style="margin:0"><li><span class="dot" style="background:var(--lav)"></span>Community impact assessments.</li><li><span class="dot" style="background:var(--lav)"></span>Identification of vulnerable and affected population groups.</li><li><span class="dot" style="background:var(--lav)"></span>Understanding recurring social and public safety concerns.</li><li><span class="dot" style="background:var(--lav)"></span>Community advocacy and public awareness initiatives.</li><li><span class="dot" style="background:var(--lav)"></span>Development of community support programs.</li><li><span class="dot" style="background:var(--lav)"></span>Strategic resource allocation.</li><li><span class="dot" style="background:var(--lav)"></span>Policy research and recommendations.</li></ul>
     </div>
     <div class="card"><span class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><h3>Advance Organization Registration</h3>
-      <p>Nonprofit organizations, advocacy groups, and research institutions are invited to register in advance for access to the Liberty Guard intelligence platform.</p>
-      <p>The platform will undergo an initial six-month data accumulation period, allowing its growing user network to establish a foundation of reported incident data and statistical insights.</p>
-      <p>Upon completion of the six-month period, registered organizations will receive an official notification inviting them to sign in and access the available data, statistical intelligence, and analytical resources.</p>
-      <button class="btn" type="button" id="org-reg-go">Register Your Organization</button>
+      <p>Nonprofit organizations and advocacy groups are invited to register in advance for access to the Liberty Guard intelligence platform.</p>
+      <p>Following an initial six-month data accumulation period, registered organizations will receive an official notification inviting them to sign in and access the available intelligence and statistical resources.</p>
+      <button class="btn org-reg-go" type="button">Register Your Organization</button>
+    </div>
+  </div></div>
+  <div class="org-info" data-kind="invite-agency" hidden><div class="split">
+    <div class="card"><span class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Geographic &amp; Demographic Intelligence</h3>
+      <p>Liberty Guard provides data collection agencies, statistical research organizations, and analytical institutions with access to structured, aggregated incident data across the United States and the United Kingdom.</p>
+      <p>The platform is designed to support quantitative research, statistical evaluation, geographic analysis, and demographic profiling at an aggregated population level.</p>
+      <p>Analytical resources include:</p>
+      <ul class="list"><li><span class="dot" style="background:var(--lav)"></span>Geographic distribution and concentration of reported incidents.</li><li><span class="dot" style="background:var(--lav)"></span>Incident frequency, classification, and recurrence rates.</li><li><span class="dot" style="background:var(--lav)"></span>Demographic segmentation and statistical distribution.</li><li><span class="dot" style="background:var(--lav)"></span>Historical incident patterns and emerging statistical trends.</li><li><span class="dot" style="background:var(--lav)"></span>Geographic and demographic correlations.</li><li><span class="dot" style="background:var(--lav)"></span>Municipal, regional, national, and cross-national statistical comparisons.</li><li><span class="dot" style="background:var(--lav)"></span>Time-based incident analysis.</li><li><span class="dot" style="background:var(--lav)"></span>Statistical modeling, probability assessments, and predictive analysis, where sufficient data is available.</li></ul>
+      <p style="margin:0">Liberty Guard aims to provide agencies with a valuable supplementary source of incident data, supporting comprehensive statistical research, analytical reporting, and the identification of measurable patterns across geographic regions and demographic groups.</p>
+    </div>
+    <div class="card"><span class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><h3>Advance Agency Registration</h3>
+      <p>Data collection agencies, research institutions, and analytical organizations are invited to register in advance for commercial access to the Liberty Guard intelligence platform.</p>
+      <p>An initial six-month data accumulation period will allow the platform to establish a foundation of statistical information through its expanding user network.</p>
+      <p>Upon completion of this period, registered agencies will receive an official notification inviting them to sign in and access the available datasets, statistical intelligence, and analytical resources under their applicable commercial access plan.</p>
+      <button class="btn org-reg-go" type="button">Register Your Agency</button>
     </div>
   </div></div>
   </div>
@@ -554,14 +568,15 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
   function setKind(k){var d=KINDS[k];if(!d)return;
     function all(sel,val){[].forEach.call(org.querySelectorAll(sel),function(e){e.textContent=val})}
     all('.org-who',d.who);all('.org-who-cap',d.cap);all('.org-label',d.label);all('.org-m',d.m);all('.org-y',d.y);
-    document.getElementById('o-type').value=d.type;}
+    document.getElementById('o-type').value=d.type;
+    [].forEach.call(org.querySelectorAll('.org-info'),function(e){e.hidden=e.getAttribute('data-kind')!==k});}
   function route(){var h=(location.hash||'').slice(1);if(h==='invite-org'){h='invite-nonprofit';history.replaceState(null,'','#'+h)}var v=views[h];setKind(h);
     pub.hidden=!!v;foot.hidden=!!v;document.body.classList.toggle('inv',!!v);
     for(var k in views)views[k].hidden=(views[k]!==v);
     setTimeout(function(){window.dispatchEvent(new Event('resize'))},60);
     if(v)window.scrollTo(0,0);}
   window.addEventListener('hashchange',route);route();
-  var go=document.getElementById('org-reg-go');if(go)go.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});var i=document.getElementById('inv-email-org');setTimeout(function(){i.focus({preventScroll:true})},400);});
+  [].forEach.call(document.querySelectorAll('.org-reg-go'),function(go){go.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});var i=document.getElementById('inv-email-org');setTimeout(function(){i.focus({preventScroll:true})},400);});});
   function step(sec,n){[].forEach.call(sec.querySelectorAll('.inv-step'),function(s){s.hidden=s.getAttribute('data-step')!==String(n)});window.scrollTo(0,0);}
   function err(f,m){var e=f.querySelector('.org-err');e.textContent=m;e.hidden=!m;}
   [].forEach.call(document.querySelectorAll('.inv-form'),function(f){
@@ -673,7 +688,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
     pts.sort(function(a,b){return(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])});
     return pts.map(function(p){var x=50+(p[0]-p[1])*c*s,y=58+(p[0]+p[1]-2)*.5*s-(p[2]-1)*s;return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="#0d0d0d" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}).join('')}
   var big=cube('#2a2548',1.1),small=cube('#5b4fa6',2);
-  var cards=[].slice.call(document.querySelectorAll('#how .card,#features .card,#who .card,#org-info .card'));
+  var cards=[].slice.call(document.querySelectorAll('#how .card,#features .card,#who .card,.org-info .card'));
   cards.forEach(function(c){
     c.classList.add('pcard');
     var fx=document.createElement('div');fx.className='fx';fx.setAttribute('aria-hidden','true');
