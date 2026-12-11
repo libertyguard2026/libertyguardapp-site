@@ -171,6 +171,16 @@ h2{font-size:clamp(28px,3.4vw,34px);font-weight:normal;margin:0 0 12px;text-wrap
 .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--soft)}
 @media (max-width:860px){.org-form .two{grid-template-columns:1fr}}
 .invite{padding-block:48px 72px}
+#view-invite-org{padding-block:0 72px;border-top:0}
+#view-invite-org .inv-step[data-step="1"]{max-width:none}
+#view-invite-org .inv-step[data-step="2"],#view-invite-org .inv-step[data-step="3"]{padding-top:48px}
+#view-invite-org .hero .inv-form{max-width:460px}
+#view-invite-org .hero .inv-form .btn{width:100%;border-radius:10px;padding:16px;font-size:16px}
+#view-invite-org .hero .inv-form input{padding:15px 16px;font-size:16px}
+#org-info{border-top:1px solid var(--rule);padding-block:80px 8px}
+#org-info .card p{margin:0 0 14px}
+#org-info .card .list{margin:0 0 14px}
+#org-info .card .btn{width:100%;border-radius:10px;padding:15px;font-size:16px;margin-top:8px;cursor:pointer}
 .invite .inv-step{max-width:560px}
 .invite .inv-step[data-step="3"]{max-width:none}
 .inv-h{font-size:clamp(30px,4.4vw,42px);line-height:1.1;font-weight:normal;margin:10px 0 12px;text-wrap:balance}
@@ -185,7 +195,6 @@ h2{font-size:clamp(28px,3.4vw,34px);font-weight:normal;margin:0 0 12px;text-wrap
 .nocharge{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--sep);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:var(--text)}
 .nocharge .dot{margin-top:6px}
 .invite #law-att,.invite #law-firm{margin-top:8px}
-body.inv header .links,body.inv header .pill{display:none}
 .stores{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .store{display:flex;flex-direction:column;gap:3px}
 .soon{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
@@ -442,15 +451,36 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
 </div></section>
 <section class="invite" id="view-invite-org" hidden><div class="wrap">
   <div class="inv-step" data-step="1">
-    <p class="eyebrow">PRIVATE INVITATION</p>
-    <h1 class="inv-h">You're invited to Liberty Guard</h1>
-    <p class="sub">This private invitation is for nonprofits, foundations and data collection agencies invited by Liberty Guard. Confirm your work email to continue.</p>
-    <form class="inv-form" data-kind="org" novalidate>
-      <label for="inv-email-org">Work email<input id="inv-email-org" type="email" autocomplete="email" placeholder="name@yourorganization.org"></label>
-      <p class="org-err" hidden></p>
-      <button class="btn" type="submit">Send my code</button>
-      <p class="lockline">Single use. Expires 30 days after it was sent.</p>
-    </form>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">PRIVATE INVITATION</p>
+      <h1>You're invited to Liberty Guard</h1>
+      <p class="lead">This private invitation is for <span class="org-who">nonprofits</span> invited by Liberty Guard. Confirm your work email to continue.</p>
+      <form class="inv-form" data-kind="org" novalidate>
+        <label for="inv-email-org" class="sr">Work email</label>
+        <input id="inv-email-org" type="email" autocomplete="email" placeholder="name@yourorganization.org">
+        <p class="org-err" hidden></p>
+        <button class="btn" type="submit">Send my code</button>
+        <p class="lockline">Single use. Expires 30 days after it was sent.</p>
+      </form>
+      <p class="where"><span class="dot" style="background:var(--ok)"></span><span>Founding price: <span class="org-m">US$249.99</span>/month or <span class="org-y">US$2,499.99</span> per year. No charge when you register.</span></p>
+    </div>
+    <div class="cubebox" aria-hidden="true"><img id="inv-cube" alt=""></div>
+  </div>
+  <div id="org-info"><div class="split">
+    <div class="card"><span class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Geographic &amp; Demographic Intelligence</h3>
+      <p>Empowering nonprofit organizations, advocacy groups, and research institutions with meaningful incident data and statistical intelligence.</p>
+      <p>Gain access to detailed geographic and demographic insights across cities, regions, and countries, including:</p>
+      <ul class="list"><li><span class="dot" style="background:var(--lav)"></span>Geographic distribution of reported incidents.</li><li><span class="dot" style="background:var(--lav)"></span>Incident frequency and recurring patterns.</li><li><span class="dot" style="background:var(--lav)"></span>Demographic analysis of affected populations.</li><li><span class="dot" style="background:var(--lav)"></span>Emerging trends and areas of heightened concern.</li><li><span class="dot" style="background:var(--lav)"></span>Regional and national statistical comparisons.</li><li><span class="dot" style="background:var(--lav)"></span>Data-driven insights supporting research, community advocacy, strategic planning, and resource allocation.</li></ul>
+      <p style="margin:0">Liberty Guard aims to help organizations better understand the challenges affecting communities, strengthen advocacy initiatives, and support evidence-informed decision-making.</p>
+    </div>
+    <div class="card"><span class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><h3>Advance Organization Registration</h3>
+      <p>Nonprofit organizations, advocacy groups, and research institutions are invited to register in advance for access to the Liberty Guard intelligence platform.</p>
+      <p>The platform will undergo an initial six-month data accumulation period, allowing its growing user network to establish a foundation of reported incident data and statistical insights.</p>
+      <p>Upon completion of the six-month period, registered organizations will receive an official notification inviting them to sign in and access the available data, statistical intelligence, and analytical resources.</p>
+      <button class="btn" type="button" id="org-reg-go">Register Your Organization</button>
+    </div>
+  </div></div>
   </div>
   <div class="inv-step" data-step="2" hidden>
     <p class="eyebrow">CHECK YOUR EMAIL</p>
@@ -466,14 +496,12 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
   </div>
   <div class="inv-step" data-step="3" hidden>
     <h2>Welcome to Liberty Guard</h2>
-    <p class="sub">Nonprofits, foundations and data collection agencies get anonymous incident patterns for their own area. Access opens 6 months after the Liberty Guard app launches. Register now to lock in the founding price.</p>
+    <p class="sub"><span class="org-who-cap">Nonprofits</span> get anonymous incident patterns for their own area. Access opens 6 months after the Liberty Guard app launches. Register now to lock in the founding price.</p>
 <div class="split">
     <div class="card">
-      <h3>Founding prices</h3>
-      <div class="org-price"><span>Nonprofit or foundation</span><b><span data-org="np-m">US$249.99</span><small>/month</small></b></div>
-      <div class="org-sub"><span data-org="np-y">US$2,499.99</span> per year</div>
-      <div class="org-price"><span>Data collection agency</span><b><span data-org="da-m">US$499.99</span><small>/month</small></b></div>
-      <div class="org-sub"><span data-org="da-y">US$4,999.99</span> per year</div>
+      <h3>Founding price</h3>
+      <div class="org-price"><span class="org-label">Nonprofit</span><b><span class="org-m">US$249.99</span><small>/month</small></b></div>
+      <div class="org-sub"><span class="org-y">US$2,499.99</span> per year</div>
       <ul class="list" style="margin-top:12px">
         <li><span class="dot" style="background:var(--ok)"></span>No charge when you register.</li>
         <li><span class="dot" style="background:var(--ok)"></span>Your founding price stays the same, monthly or yearly.</li>
@@ -485,7 +513,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
       <h3>Register your organization</h3>
       <form id="org-form" class="org-form" novalidate>
         <label for="o-name">Organization name<input id="o-name" required placeholder="Example Community Fund"></label>
-        <label for="o-type">Type<select id="o-type" required><option value="">Choose one</option><option>Nonprofit</option><option>Foundation</option><option>Data collection agency</option></select></label>
+        <input type="hidden" id="o-type" value="Nonprofit">
         <div class="two">
           <label for="o-country">Country<select id="o-country" required><option value="">Choose</option><option>United States</option><option>United Kingdom</option></select></label>
           <label for="o-city">City or county<input id="o-city" required placeholder="New York"></label>
@@ -516,14 +544,24 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
 
 <script>
 (function(){
-  /* Views: the public site, or a private invite (#invite-law for attorneys and law firms, #invite-org for organizations). */
+  /* Views: the public site, or a private invite (#invite-law for attorneys and law firms, #invite-nonprofit for nonprofits, #invite-agency for data collection agencies). */
   var pub=document.querySelector('main.view-public'),foot=document.querySelector('footer');
-  var views={'invite-law':document.getElementById('view-invite-law'),'invite-org':document.getElementById('view-invite-org')};
-  function route(){var h=(location.hash||'').slice(1),v=views[h];
+  var org=document.getElementById('view-invite-org');
+  var views={'invite-law':document.getElementById('view-invite-law'),'invite-nonprofit':org,'invite-agency':org};
+  var KINDS={'invite-nonprofit':{who:'nonprofits',cap:'Nonprofits',label:'Nonprofit',type:'Nonprofit',m:'US$249.99',y:'US$2,499.99'},
+    'invite-agency':{who:'data collection agencies',cap:'Data collection agencies',label:'Data collection agency',type:'Data collection agency',m:'US$499.99',y:'US$4,999.99'}};
+  var cimg=document.querySelector('main .cubebox img'),icube=document.getElementById('inv-cube');if(cimg&&icube)icube.src=cimg.src;
+  function setKind(k){var d=KINDS[k];if(!d)return;
+    function all(sel,val){[].forEach.call(org.querySelectorAll(sel),function(e){e.textContent=val})}
+    all('.org-who',d.who);all('.org-who-cap',d.cap);all('.org-label',d.label);all('.org-m',d.m);all('.org-y',d.y);
+    document.getElementById('o-type').value=d.type;}
+  function route(){var h=(location.hash||'').slice(1);if(h==='invite-org'){h='invite-nonprofit';history.replaceState(null,'','#'+h)}var v=views[h];setKind(h);
     pub.hidden=!!v;foot.hidden=!!v;document.body.classList.toggle('inv',!!v);
-    for(var k in views)views[k].hidden=(k!==h);
+    for(var k in views)views[k].hidden=(views[k]!==v);
+    setTimeout(function(){window.dispatchEvent(new Event('resize'))},60);
     if(v)window.scrollTo(0,0);}
   window.addEventListener('hashchange',route);route();
+  var go=document.getElementById('org-reg-go');if(go)go.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});var i=document.getElementById('inv-email-org');setTimeout(function(){i.focus({preventScroll:true})},400);});
   function step(sec,n){[].forEach.call(sec.querySelectorAll('.inv-step'),function(s){s.hidden=s.getAttribute('data-step')!==String(n)});window.scrollTo(0,0);}
   function err(f,m){var e=f.querySelector('.org-err');e.textContent=m;e.hidden=!m;}
   [].forEach.call(document.querySelectorAll('.inv-form'),function(f){
@@ -635,7 +673,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
     pts.sort(function(a,b){return(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])});
     return pts.map(function(p){var x=50+(p[0]-p[1])*c*s,y=58+(p[0]+p[1]-2)*.5*s-(p[2]-1)*s;return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="#0d0d0d" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}).join('')}
   var big=cube('#2a2548',1.1),small=cube('#5b4fa6',2);
-  var cards=[].slice.call(document.querySelectorAll('#how .card,#features .card,#who .card'));
+  var cards=[].slice.call(document.querySelectorAll('#how .card,#features .card,#who .card,#org-info .card'));
   cards.forEach(function(c){
     c.classList.add('pcard');
     var fx=document.createElement('div');fx.className='fx';fx.setAttribute('aria-hidden','true');
