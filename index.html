@@ -832,4 +832,18 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
   [].forEach.call(document.querySelectorAll('.plan-reg'),function(b){b.addEventListener('click',function(e){e.preventDefault();var c=b.nextElementSibling;c.hidden=!c.hidden;if(!c.hidden)c.scrollIntoView({behavior:'smooth',block:'nearest'});});});
 })();
 </script>
+<script>
+/* Nonprofit referral codes: ?ref=LG-NP-001 (link) or &via=qr (QR code). Only totals are counted on the server; no personal details are sent. */
+(function(){
+  var API='https://api.libertyguardapp.com/api/ref/',RK='lg_ref',VK='lg_vid',DAY=864e5,ref=null,vid='';
+  function post(what,data){try{fetch(API+what,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).catch(function(){})}catch(e){}}
+  try{vid=localStorage.getItem(VK)||'';if(!/^[0-9a-f]{32}$/.test(vid)){var a=new Uint8Array(16);crypto.getRandomValues(a);vid=Array.prototype.map.call(a,function(b){return('0'+b.toString(16)).slice(-2)}).join('');localStorage.setItem(VK,vid)}}catch(e){}
+  try{var q=new URLSearchParams(location.search),r=(q.get('ref')||'').toUpperCase();
+    if(/^LG-NP-\d{3,5}$/.test(r)){var via=q.get('via')==='qr'?'qr':'link';ref={ref:r,at:Date.now()};try{localStorage.setItem(RK,JSON.stringify(ref))}catch(e){}
+      q.delete('ref');q.delete('via');var rest=q.toString();history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash);post('hit',{ref:r,via:via,vid:vid});}
+    else{var st=JSON.parse(localStorage.getItem(RK)||'null');if(st&&st.ref&&Date.now()-st.at<30*DAY)ref=st}}catch(e){}
+  if(!ref)return;var sent=false;
+  document.addEventListener('click',function(e){if(sent)return;var t=e.target.closest&&e.target.closest('[data-store],.plan-get,a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!t)return;sent=true;post('app',{ref:ref.ref,vid:vid})},true);
+})();
+</script>
 </body></html>
