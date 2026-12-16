@@ -268,6 +268,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
 .why-motto{font-size:20px;color:var(--lav)}
 @media (max-width:700px){.why-a p{font-size:17px}.why-a .why-h{font-size:22px}}
 .home-get .plan-get{margin:0 auto}.home-get .plan-store{font-size:22px;margin:0 0 16px;color:var(--fg)}
+.code-again{display:block;background:none;border:0;padding:12px 0 0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.code-again:disabled{opacity:.6;cursor:default}
 </style>
 
 <header><div class="wrap"><nav aria-label="Main">
@@ -400,7 +401,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
       <input id="inv-code-law" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
       <p class="org-err" hidden></p>
       <button class="btn" type="submit">Continue</button>
-      <p class="lockline">Preview only: no email is sent yet. Enter any 6 digits.</p>
+      <button class="code-again" type="button">Send a new code</button>
     </form>
   </div>
   <div class="inv-step" data-step="3" hidden>
@@ -509,7 +510,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
       <input id="inv-code-org" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
       <p class="org-err" hidden></p>
       <button class="btn" type="submit">Continue</button>
-      <p class="lockline">Preview only: no email is sent yet. Enter any 6 digits.</p>
+      <button class="code-again" type="button">Send a new code</button>
     </form>
   </div>
   <div class="inv-step" data-step="3" hidden>
@@ -583,17 +584,30 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
   [].forEach.call(document.querySelectorAll('.org-reg-go'),function(go){go.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});var i=document.getElementById('inv-email-org');setTimeout(function(){i.focus({preventScroll:true})},400);});});
   function step(sec,n){[].forEach.call(sec.querySelectorAll('.inv-step'),function(s){s.hidden=s.getAttribute('data-step')!==String(n)});window.scrollTo(0,0);}
   function err(f,m){var e=f.querySelector('.org-err');e.textContent=m;e.hidden=!m;}
+  /* Real invitations: the link or QR code carries ?invite=<token>. The server checks it, emails a 6-digit code to the invited work email, and confirms it. */
+  var API='https://api.libertyguardapp.com/api/invite/';
+  var INV=window.LGInvite={t:'',pass:''};
+  try{var qs=new URLSearchParams(location.search).get('invite');if(qs&&/^[0-9a-f]{64}$/.test(qs)){INV.t=qs;sessionStorage.setItem('lg_inv',qs);history.replaceState(null,'',location.pathname+location.hash)}else{INV.t=sessionStorage.getItem('lg_inv')||''}INV.pass=sessionStorage.getItem('lg_inv_pass')||''}catch(e){}
+  function call(what,data){data.t=INV.t;return fetch(API+what,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j})},function(){throw new Error("We couldn't connect. Please check your internet and try again.")})}
+  function curForm(){var v=views[(location.hash||'').slice(1)];return v?v.querySelector('.inv-form'):null}
+  if(INV.t)call('check',{}).then(function(j){if(location.hash.slice(1)!==j.page)location.hash=j.page},function(e){var f=curForm();if(f)err(f,e.message)});
+  function busy(b,on,label){if(!b)return;if(on){b._t=b.textContent;b.textContent=label;b.disabled=true}else{b.textContent=b._t||b.textContent;b.disabled=false}}
   [].forEach.call(document.querySelectorAll('.inv-form'),function(f){
     f.addEventListener('submit',function(e){e.preventDefault();var sec=f.closest('.invite'),v=f.querySelector('input').value.trim();
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){err(f,'Please enter your work email.');return;}
-      err(f,'');sec.querySelector('.inv-to').textContent=v;
-      var em=document.getElementById('o-email');if(em&&sec.id==='view-invite-org')em.value=v;
-      step(sec,2);var c=sec.querySelector('.code-in');if(c)c.focus();});
+      if(!INV.t){err(f,'Please open this page from the link or QR code in your invitation.');return;}
+      err(f,'');var btn=f.querySelector('button');busy(btn,true,'Sending…');
+      call('send',{email:v}).then(function(){busy(btn,false);sec.querySelector('.inv-to').textContent=v;sec._email=v;
+        var em=document.getElementById('o-email');if(em&&sec.id==='view-invite-org'){em.value=v;em.readOnly=true}
+        step(sec,2);var c=sec.querySelector('.code-in');if(c){c.value='';c.focus()}},function(x){busy(btn,false);err(f,x.message)});});
   });
   [].forEach.call(document.querySelectorAll('.code-form'),function(f){
     var c=f.querySelector('.code-in');c.addEventListener('input',function(){c.value=c.value.replace(/\D/g,'').slice(0,6);});
     f.addEventListener('submit',function(e){e.preventDefault();if(!/^\d{6}$/.test(c.value)){err(f,'Enter the 6-digit code from your email.');return;}
-      err(f,'');step(f.closest('.invite'),3);});
+      err(f,'');var btn=f.querySelector('button[type=submit]');busy(btn,true,'Checking…');
+      call('verify',{code:c.value}).then(function(j){busy(btn,false);INV.pass=j.pass||'';try{sessionStorage.setItem('lg_inv_pass',INV.pass)}catch(x){}step(f.closest('.invite'),3);},function(x){busy(btn,false);err(f,x.message)});});
+    var again=f.querySelector('.code-again');if(again)again.addEventListener('click',function(){var sec=f.closest('.invite');if(!sec._email){step(sec,1);return}
+      busy(again,true,'Sending…');call('send',{email:sec._email}).then(function(){busy(again,false);err(f,'');again.textContent='New code sent';setTimeout(function(){again.textContent='Send a new code'},4000)},function(x){busy(again,false);err(f,x.message)});});
   });
 })();
 </script>
@@ -615,7 +629,13 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
     e.preventDefault();err.hidden=true;
     var v={};for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);v[ids[i]]=el.value.trim();if(!v[ids[i]]){fail('Please fill in every field.');el.focus();return;}}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v['o-email'])){fail('Please enter a valid work email.');return;}
-    if(!db||!me){fail("Registration opens soon. Please check back shortly.");return;}
+    var LI=window.LGInvite;
+    if(LI&&LI.t&&LI.pass){var btn0=form.querySelector('button');btn0.disabled=true;btn0.textContent='Registering…';
+      fetch('https://api.libertyguardapp.com/api/invite/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:LI.t,pass:LI.pass,fields:{organization:v['o-name'],country:v['o-country'],area:v['o-city'],contact:v['o-contact']}})})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.')})})
+        .then(function(){try{sessionStorage.removeItem('lg_inv');sessionStorage.removeItem('lg_inv_pass')}catch(x){}showDone()},function(x){btn0.disabled=false;btn0.textContent='Register';fail(x.message||'Something went wrong. Please try again.')});
+      return;}
+    if(!db||!me){fail("Please confirm your work email from your invitation before registering.");return;}
     var btn=form.querySelector('button');btn.disabled=true;btn.textContent='Registering…';
     db.doc('waitlist/'+me).set({organization:v['o-name'],type:v['o-type'],country:v['o-country'],area:v['o-city'],contact:v['o-contact'],email:v['o-email'],foundingPrice:true,registeredAt:new Date().toISOString()})
       .then(showDone).catch(function(){btn.disabled=false;btn.textContent='Register';fail('Something went wrong. Please try again.');});
