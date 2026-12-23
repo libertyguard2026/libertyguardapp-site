@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liberty Guard</title><meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#000;--fg:#fff;--lav:#a78bfa;--line:#292929;--panel:#0d0d0d;--soft:#8a8a8a;--muted:#a3a3a3;--ok:#22c55e;--font:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font)}
+.top{padding:22px 24px;border-bottom:1px solid var(--line)}.top img{height:20px;width:auto;display:block}
+main{max-width:640px;margin:0 auto;padding:64px 24px 80px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--soft);margin:0 0 6px}
+h1{font-weight:400;font-size:40px;line-height:1.1;margin:10px 0 18px}
+.sub{color:var(--muted);font-size:17px;line-height:1.6;margin:0 auto 26px;max-width:520px}
+.code{display:inline-block;border:1px solid var(--lav);border-radius:16px;padding:16px 26px;margin:0 0 14px;background:#0b0a12;box-shadow:0 0 40px rgba(167,139,250,.14)}
+.code span{display:block;font-size:11px;letter-spacing:.22em;color:var(--soft);margin-bottom:6px}
+.code b{font:600 30px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#e0d8ff}
+.note{color:var(--soft);font-size:14px;line-height:1.55;margin:0 auto 30px;max-width:480px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;gap:28px;align-items:center;text-align:left;max-width:520px;margin:0 auto}
+.qr{background:#fff;border-radius:14px;padding:10px;flex:none}.qr img{display:block}
+.store{font-size:22px;margin:0 0 16px}.store a{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+.where{color:var(--muted);font-size:13px;margin:0;display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.back{display:inline-block;margin-top:34px;color:var(--lav);font-size:14px}
+@media(max-width:560px){h1{font-size:32px}.card{flex-direction:column;text-align:center}.where{justify-content:center}}
+</style></head>
+<body data-portal="firm">
+<header class="top"><a href="/"><img src="/open/wordmark.png" alt="Liberty Guard"></a></header>
+<main>
+<p class="eyebrow">LIBERTY GUARD</p>
+<h1 id="o-name">Law Firm</h1>
+<p class="sub" id="o-step"></p>
+<div class="code" id="o-code" hidden><span>YOUR APP CODE</span><b></b></div>
+<p class="note" id="o-note"></p>
+<div class="card"><div class="qr"><img src="/qr/firm.svg" width="140" height="140" alt="QR code for the Liberty Guard Law Firm portal"></div>
+<div><p class="eyebrow">AVAILABLE ON THE</p><p class="store"><span data-store="ios">Apple Store</span></p><p class="eyebrow">AVAILABLE ON</p><p class="store"><span data-store="android">Google Play</span></p><p class="where"><span class="dot" style="background:var(--ok)"></span>Available in the United States and the United Kingdom</p></div></div>
+<a class="back" href="/">libertyguardapp.com</a>
+</main>
+<script src="/open/open.js"></script>
+</body></html>
