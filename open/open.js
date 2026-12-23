@@ -25,6 +25,7 @@
   t('#o-name',p.name);
   if(!p.org){t('#o-step','Download Liberty Guard, then choose '+p.choose+' when you create your account.');}
   else if(code){t('#o-step','Download Liberty Guard, choose Organization when you create your account, and enter your app code.');$('#o-code').hidden=false;t('#o-code b',code);t('#o-note','Use the work email you registered with on the Liberty Guard website. The code works once.');}
+  else if(id==='agency'){t('#o-step','Register your agency on the Liberty Guard website first. Your app code is emailed to you when access opens, 6 months after the Liberty Guard app launches.');t('#o-note','Then download Liberty Guard, choose Organization when you create your account, and enter your app code.');}
   else{t('#o-step','Register your organization on the Liberty Guard website first. When you finish, your app code is shown on screen and emailed to you.');t('#o-note','Then download Liberty Guard, choose Organization when you create your account, and enter your app code.');}
   [].forEach.call(document.querySelectorAll('[data-store]'),function(el){var u=STORES[el.getAttribute('data-store')];if(u){var a=document.createElement('a');a.href=u;a.textContent=el.textContent;a.rel='noopener';el.replaceWith(a);}else{el.parentNode.previousElementSibling.textContent=el.getAttribute('data-store')==='ios'?'COMING SOON TO THE':'COMING SOON TO'}});
 })();

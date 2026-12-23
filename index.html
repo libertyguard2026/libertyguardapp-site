@@ -687,7 +687,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
     if(LI&&LI.t&&LI.pass){var btn0=form.querySelector('button');btn0.disabled=true;btn0.textContent='Registering…';
       fetch('https://api.libertyguardapp.com/api/invite/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:LI.t,pass:LI.pass,fields:{organization:v['o-name'],country:v['o-country'],area:v['o-city'],contact:v['o-contact']}})})
         .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j})})
-        .then(function(j){try{sessionStorage.removeItem('lg_inv');sessionStorage.removeItem('lg_inv_pass')}catch(x){}showDone();if(j&&j.link&&window.LGAppCode)window.LGAppCode(document.getElementById('org-app'),j.link,j.emailed)},function(x){btn0.disabled=false;btn0.textContent='Register';fail(x.message||'Something went wrong. Please try again.')});
+        .then(function(j){try{sessionStorage.removeItem('lg_inv');sessionStorage.removeItem('lg_inv_pass')}catch(x){}showDone();if(j&&j.link&&window.LGAppCode)window.LGAppCode(document.getElementById('org-app'),j.link,j.emailed)/* agencies: j.held — the app code is emailed when access opens */},function(x){btn0.disabled=false;btn0.textContent='Register';fail(x.message||'Something went wrong. Please try again.')});
       return;}
     if(!db||!me){fail("Please confirm your work email from your invitation before registering.");return;}
     var btn=form.querySelector('button');btn.disabled=true;btn.textContent='Registering…';
