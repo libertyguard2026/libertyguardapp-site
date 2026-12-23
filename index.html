@@ -485,6 +485,10 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
       <form id="law-link" class="org-form" novalidate>
         <div class="law-as"><label><input type="radio" name="law-as" value="attorney" checked> Attorney</label><label><input type="radio" name="law-as" value="firm"> Law firm</label></div>
         <label for="law-name"><span id="law-name-l">Full name</span><input id="law-name" placeholder="Full name"></label>
+        <div class="two">
+          <label for="law-country">Country<select id="law-country"><option value="">Choose</option><option>United States</option><option>United Kingdom</option></select></label>
+          <label for="law-region"><span id="law-region-l">State</span><select id="law-region"><option value="">Choose country first</option></select></label>
+        </div>
         <p class="org-err" hidden></p>
         <button class="btn" type="submit" style="width:100%;cursor:pointer;font:15px var(--font);background:transparent;border:1px solid var(--lav);color:#e0d8ff">Get my app code</button>
       </form>
@@ -575,8 +579,9 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
         <input type="hidden" id="o-type" value="Nonprofit">
         <div class="two">
           <label for="o-country">Country<select id="o-country" required><option value="">Choose</option><option>United States</option><option>United Kingdom</option></select></label>
-          <label for="o-city">City or county<input id="o-city" required placeholder="New York"></label>
+          <label for="o-region"><span id="o-region-l">State</span><select id="o-region" required><option value="">Choose country first</option></select></label>
         </div>
+        <label for="o-city">City or county<input id="o-city" required placeholder="New York"></label>
         <label for="o-contact">Contact name<input id="o-contact" required placeholder="Full name"></label>
         <label for="o-email">Work email<input id="o-email" type="email" required placeholder="name@organization.org"></label>
         <div class="nocharge"><span class="dot" style="background:var(--ok)"></span><span>You won't be charged anything when you register. Billing only starts once access opens and you choose monthly or yearly.</span></div>
@@ -602,6 +607,18 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
   <div class="flinks"><a href="#why">Why Liberty Guard exists</a><a href="#contact">Contact</a></div>
 </div></footer>
 
+<script>
+/* Registration regions (Dec 23 2026): the 50 US states and Washington, D.C., and the 9 regions of England. */
+window.LGRegions=function(country,region,label){
+  var US=['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+  var EN=['North East','North West','Yorkshire and the Humber','East Midlands','West Midlands','East of England','London','South East','South West'];
+  function fill(){var c=country.value,list=c==='United States'?US:c==='United Kingdom'?EN:[];region.innerHTML='';
+    var o=document.createElement('option');o.value='';o.textContent=list.length?'Choose':'Choose country first';region.appendChild(o);
+    list.forEach(function(n){var x=document.createElement('option');x.value=n;x.textContent=n==='District of Columbia'?'Washington, D.C.':n;region.appendChild(x)});
+    if(label)label.textContent=c==='United Kingdom'?'Region in England':'State';}
+  country.addEventListener('change',fill);fill();
+};
+</script>
 <script>
 (function(){
   /* Views: the public site, or a private invite (#invite-law for attorneys and law firms, #invite-nonprofit for nonprofits, #invite-agency for data collection agencies). */
@@ -659,10 +676,12 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
   var lf=document.getElementById('law-link');
   if(lf){var nameL=document.getElementById('law-name-l'),nameI=document.getElementById('law-name');
     [].forEach.call(lf.querySelectorAll('input[name=law-as]'),function(r){r.addEventListener('change',function(){var firm=lf.querySelector('input[name=law-as]:checked').value==='firm';nameL.textContent=firm?"Firm name":'Full name';nameI.placeholder=firm?'Example Law LLP':'Full name'})});
+    var lc=document.getElementById('law-country'),lr=document.getElementById('law-region');window.LGRegions(lc,lr,document.getElementById('law-region-l'));
     lf.addEventListener('submit',function(e){e.preventDefault();var as=lf.querySelector('input[name=law-as]:checked').value,nm=nameI.value.trim();
       if(!nm){err(lf,as==='firm'?"Enter your firm's name.":'Enter your full name.');return;}
+      if(!lc.value||!lr.value){err(lf,lc.value==='United Kingdom'?'Choose your region in England.':!lc.value?'Choose your country.':'Choose your state.');return;}
       err(lf,'');var btn=lf.querySelector('button');busy(btn,true,'Please wait…');
-      call('link',{pass:INV.pass,as:as,name:nm}).then(function(j){busy(btn,false);lf.hidden=true;try{sessionStorage.removeItem('lg_inv');sessionStorage.removeItem('lg_inv_pass')}catch(x){}window.LGAppCode(document.getElementById('law-link-done'),j.link,j.emailed)},function(x){busy(btn,false);err(lf,x.message)});});}
+      call('link',{pass:INV.pass,as:as,name:nm,country:lc.value,region:lr.value}).then(function(j){busy(btn,false);lf.hidden=true;try{sessionStorage.removeItem('lg_inv');sessionStorage.removeItem('lg_inv_pass')}catch(x){}window.LGAppCode(document.getElementById('law-link-done'),j.link,j.emailed)},function(x){busy(btn,false);err(lf,x.message)});});}
 })();
 </script>
 <script>
@@ -670,7 +689,8 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
   /* Set this to the app's launch date (e.g. '2027-03-01') once it's known. Access opens 6 months later. */
   var APP_LAUNCH_DATE=null;
   var form=document.getElementById('org-form'),done=document.getElementById('org-done'),err=document.getElementById('o-err');
-  var ids=['o-name','o-type','o-country','o-city','o-contact','o-email'];
+  var ids=['o-name','o-type','o-country','o-region','o-city','o-contact','o-email'];
+  if(window.LGRegions)window.LGRegions(document.getElementById('o-country'),document.getElementById('o-region'),document.getElementById('o-region-l'));
   var db=null,me=null,timer=null;
   function openDate(){if(!APP_LAUNCH_DATE)return null;var d=new Date(APP_LAUNCH_DATE+'T00:00:00');d.setMonth(d.getMonth()+6);return d;}
   function pad(n){return (n<10?'0':'')+n}
@@ -685,7 +705,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v['o-email'])){fail('Please enter a valid work email.');return;}
     var LI=window.LGInvite;
     if(LI&&LI.t&&LI.pass){var btn0=form.querySelector('button');btn0.disabled=true;btn0.textContent='Registering…';
-      fetch('https://api.libertyguardapp.com/api/invite/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:LI.t,pass:LI.pass,fields:{organization:v['o-name'],country:v['o-country'],area:v['o-city'],contact:v['o-contact']}})})
+      fetch('https://api.libertyguardapp.com/api/invite/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:LI.t,pass:LI.pass,fields:{organization:v['o-name'],country:v['o-country'],region:v['o-region'],area:v['o-city'],contact:v['o-contact']}})})
         .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j})})
         .then(function(j){try{sessionStorage.removeItem('lg_inv');sessionStorage.removeItem('lg_inv_pass')}catch(x){}showDone();if(j&&j.link&&window.LGAppCode)window.LGAppCode(document.getElementById('org-app'),j.link,j.emailed)/* agencies: j.held — the app code is emailed when access opens */},function(x){btn0.disabled=false;btn0.textContent='Register';fail(x.message||'Something went wrong. Please try again.')});
       return;}
