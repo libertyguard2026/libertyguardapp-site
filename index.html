@@ -314,6 +314,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 50px;font-size:13px;c
 .why-sign .eyebrow{margin:0}
 .why-motto{font-size:20px;color:var(--lav)}
 @media (max-width:860px){.why-s{grid-template-columns:1fr;gap:18px;padding:52px 0}.why-l{position:static}.why-x .why-t{font-size:24px}.why-b p{font-size:17px}.why-b .why-lead{font-size:19px}.why-q li{font-size:16.5px}.why-b .why-pq{font-size:21px}}
+body.inv-pf .home-get{display:none}
 .home-get .plan-get{margin:0 auto}.home-get .plan-store{font-size:22px;margin:0 0 16px;color:var(--fg)}
 .code-again{display:block;background:none;border:0;padding:12px 0 0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.code-again:disabled{opacity:.6;cursor:default}
 </style>
@@ -701,7 +702,7 @@ window.LGRegions=function(country,region,label){
     document.getElementById('o-type').value=d.type;
     [].forEach.call(org.querySelectorAll('.org-info'),function(e){e.hidden=e.getAttribute('data-kind')!==k});}
   function route(){var h=(location.hash||'').slice(1);if(h==='invite-org'){h='invite-nonprofit';history.replaceState(null,'','#'+h)}var v=views[h];setKind(h);
-    pub.hidden=!!v;foot.hidden=!!v;document.body.classList.toggle('inv',!!v);
+    pub.hidden=!!v;foot.hidden=!!v;document.body.classList.toggle('inv',!!v);document.body.classList.toggle('inv-pf',h==='invite-personal'||h==='invite-family');
     for(var k in views)views[k].hidden=(views[k]!==v);
     setTimeout(function(){window.dispatchEvent(new Event('resize'))},60);
     if(v)window.scrollTo(0,0);}
