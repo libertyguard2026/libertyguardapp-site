@@ -67,19 +67,32 @@
     });
   }
 
+  // The Start Pre-Verification button fades away once the application opens (Dec 26 2026).
+  function hideStart() {
+    if (!startBtn || startBtn.hidden) return;
+    startBtn.classList.add('is-gone');
+    setTimeout(function () { startBtn.hidden = true; }, 300);
+  }
   function open(scroll) {
     if (wrap.hidden) wrap.hidden = false;
+    hideStart();
     if (S.pass && S.email) refresh();
     else {
       show(1);
       var email = '', t = '';
       try { email = sessionStorage.getItem('lg_inv_email') || ''; t = sessionStorage.getItem('lg_inv') || ''; } catch (e) {}
       $('#pv-email').textContent = email;
+      err($('.pv-v[data-v="1"]'), '');
       if (!email || !t) err($('.pv-v[data-v="1"]'), 'Please open the link or QR code in your invitation email to start your pre-verification.');
     }
     if (scroll) setTimeout(function () { wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
   }
   if (startBtn) startBtn.addEventListener('click', function (e) { e.preventDefault(); open(true); });
+  // The application is shown open on the page (no button), with the plan cards under it (Dec 26 2026).
+  if (startBtn) startBtn.hidden = true;
+  wrap.hidden = false;
+  window.addEventListener('lg-law-open', function () { if (!S.pass) open(false); });
+  setTimeout(function () { if (!S.pass && !/[?&]att=/.test(location.search)) open(false); }, 0);
 
   // Attorney / Law firm
   var f1 = document.getElementById('pv-f1');

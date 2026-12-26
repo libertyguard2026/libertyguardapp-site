@@ -321,6 +321,31 @@ body.inv-pf .home-get{display:none}
 /* Liberty Guard, LLC legal identity (Dec 26 2026) */
 .foot-legal{margin-top:6px;color:var(--faint);font-size:12px;max-width:520px;line-height:1.55}
 body.inv .foot .flinks a.pub{display:none}
+/* Continue / Pay / Verify buttons without glow (Dec 26 2026) */
+.pva .pv-go{background:rgba(167,139,250,.12);box-shadow:none}
+.pva .pv-go:hover{background:rgba(167,139,250,.2);box-shadow:none}
+.pva .pva-orbs i:nth-child(3){display:none}
+/* Attorney plan cards, simplified (Dec 26 2026) */
+.att-plans .pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+.pl-card{position:relative;border-radius:24px;padding:28px;border:1px solid rgba(255,255,255,.12);background:radial-gradient(120% 90% at 100% 0%,rgba(167,139,250,.14),rgba(167,139,250,0) 55%),linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 40px rgba(167,139,250,.06);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.pl-card:hover{transform:translateY(-3px);border-color:rgba(196,181,253,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 50px rgba(167,139,250,.16)}
+.pl-top{display:flex;align-items:center;gap:14px}.pl-top b{display:block;font-weight:400;font-size:20px;color:#fff}.pl-top small{color:var(--soft);font-size:13px}
+.pl-ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.35);color:#cfc3ff;flex:none}.pl-ic svg{width:21px;height:21px}
+.pl-price{margin:24px 0 20px;font-size:40px;letter-spacing:-.01em;color:#fff}.pl-price small{font-size:14px;color:var(--soft);margin-left:4px}
+.pl-list{list-style:none;margin:0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.08);display:grid;gap:14px}
+.pl-list li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:#e4e1ee}
+.pl-ck{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(167,139,250,.16);color:#cfc3ff;margin-top:-1px}.pl-ck svg{width:12px;height:12px}
+.pl-how{margin-top:18px;border-radius:24px;padding:26px 28px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01));text-align:left}
+.pl-how-t{margin:0 0 18px;font-size:18px;color:#fff}
+.pl-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pl-steps div{padding:16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.pl-steps span{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#e9e3ff;background:rgba(167,139,250,.22);border:1px solid rgba(196,181,253,.5);margin-bottom:12px}
+.pl-steps b{display:block;font-weight:400;font-size:15px;color:#fff;margin-bottom:4px}.pl-steps small{color:var(--soft);font-size:13px;line-height:1.45}
+.pl-note{margin:18px 0 0;color:var(--soft);font-size:13px;line-height:1.6}
+@media (max-width:860px){.att-plans .pl-grid{grid-template-columns:1fr}.pl-steps{grid-template-columns:1fr 1fr}.pl-price{font-size:34px}}
+@media (max-width:480px){.pl-steps{grid-template-columns:1fr}}
+.att-start{transition:opacity .3s ease,transform .3s ease}
+.att-start.is-gone{opacity:0;transform:scale(.96);pointer-events:none}
 /* Attorney pre-verification application (approved glass design, Dec 26 2026) */
 .pva{position:relative;margin:30px auto 0;max-width:1040px;text-align:left;scroll-margin-top:96px;animation:pvIn .45s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -643,50 +668,18 @@ body.inv .foot .flinks a.pub{display:none}
     </div>
     <div class="att-plans">
     <p class="eyebrow att-h">PLANS &amp; VERIFICATION</p>
-  <div class="tabpanel split" id="law-att" >
-    <div class="card">
-      <h3>What you get</h3>
-      <ul class="list">
-        <li><span class="dot" style="background:var(--lav)"></span>A verified profile in the Attorney Network, where people looking for help can find you.</li>
-        <li><span class="dot" style="background:var(--lav)"></span>Secure messages and video calls with clients through Attorney Connect.</li>
-        <li><span class="dot" style="background:var(--lav)"></span>When a client you represent needs you, you're alerted and can see what's happening.</li>
-      </ul>
-      <p class="price"><span>Attorney plan</span><b><span data-plan="attorney">US$49.99</span><small>/month</small></b></p>
+    <div class="pl-grid">
+     <div class="pl-card" id="law-att"><div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><div><b>Attorney</b><small>For individual lawyers</small></div></div>
+      <p class="pl-price"><span data-plan="attorney">US$49.99</span><small>/month</small></p>
+      <ul class="pl-list"><li><span class="pl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Verified profile in the Attorney Network</li><li><span class="pl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Secure messages and video calls with clients</li><li><span class="pl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Alerts when a client you represent needs you</li></ul></div>
+     <div class="pl-card" id="law-firm"><div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></span><div><b>Law firm</b><small>For firms and their lawyers</small></div></div>
+      <p class="pl-price"><span data-plan="firm">US$199.99</span><small>/month</small></p>
+      <ul class="pl-list"><li><span class="pl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Verified firm profile in the Attorney Network</li><li><span class="pl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>All your lawyers in one place</li><li><span class="pl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Client messages, video calls and alerts</li></ul></div>
     </div>
-    <div class="card">
-      <h3>How you're verified</h3>
-      <ul class="list">
-        <li><span class="dot" style="background:var(--ok)"></span>Sign the professional declaration.</li>
-        <li><span class="dot" style="background:var(--ok)"></span>Verify your identity with a photo ID and live selfie.</li>
-        <li><span class="dot" style="background:var(--ok)"></span>Your licence is checked with your regulator or an approved verification service.</li>
-        <li><span class="dot" style="background:var(--ok)"></span>Rechecked every 6 months. Suspended or disbarred lawyers aren't accepted.</li>
-      </ul>
-      <p class="small">A one-time verification fee applies when you apply.</p>
-    </div>
-  </div>
-
-    <div style="height:18px"></div>
-  <div class="tabpanel split" id="law-firm" >
-    <div class="card">
-      <h3>What your firm gets</h3>
-      <ul class="list">
-        <li><span class="dot" style="background:var(--lav)"></span>A verified firm profile in the Attorney Network.</li>
-        <li><span class="dot" style="background:var(--lav)"></span>Your lawyers in one place, each with their own verified profile.</li>
-        <li><span class="dot" style="background:var(--lav)"></span>Client messages, video calls and alerts handled through Attorney Connect.</li>
-      </ul>
-      <p class="price"><span>Law firm plan</span><b><span data-plan="firm">US$199.99</span><small>/month</small></b></p>
-    </div>
-    <div class="card">
-      <h3>How your firm is verified</h3>
-      <ul class="list">
-        <li><span class="dot" style="background:var(--ok)"></span>Your firm's authorization is confirmed with its regulator. Firms in England and Wales are checked automatically with the SRA.</li>
-        <li><span class="dot" style="background:var(--ok)"></span>Each lawyer at the firm is verified individually before they can take clients.</li>
-        <li><span class="dot" style="background:var(--ok)"></span>Rechecked every 6 months.</li>
-      </ul>
-    </div>
-  </div>
+    <div class="pl-how"><p class="pl-how-t">How verification works</p>
+     <div class="pl-steps"><div><span>1</span><b>Declaration</b><small>Sign the professional declaration</small></div><div><span>2</span><b>ID check</b><small>Photo ID and a live selfie</small></div><div><span>3</span><b>Licence check</b><small>Confirmed with your regulator</small></div><div><span>4</span><b>Every 6 months</b><small>Your licence is checked again</small></div></div>
+     <p class="pl-note">Suspended or disbarred lawyers aren't accepted. Law firms are confirmed with their regulator (firms in England and Wales automatically with the SRA), and each lawyer at a firm is verified individually.</p></div>
     <p class="small region-note">Prices shown in US dollars. Your plan is billed in the currency of the country you register in.</p>
-    <p class="small">Registration opens on this page when the website goes live.</p>
     </div>
     <div class="why-sign att-sign"><p class="eyebrow">LIBERTY GUARD</p><p class="att-net">Attorney Connect Network</p><p class="why-motto">Prepare. Protect. Preserve.</p></div>
   </div>
