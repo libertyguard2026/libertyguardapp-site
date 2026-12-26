@@ -17,7 +17,9 @@
   var CHK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 
   function show(n) {
+    var free = !!(view && view.feeFree);
     document.getElementById('pv-steps').innerHTML = NAMES.map(function (x, i) {
+      if (i === 2 && free) x = ['Fee', 'Free in England'];
       var st = (i + 1 < n || n === 5) ? 'done' : i + 1 === n ? 'on' : '';
       return '<div class="pv-st ' + st + '"><span class="pv-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (st === 'done' ? 2.6 : 1.8) + '">' + (st === 'done' ? CHK : IC[i]) + '</svg></span><div class="t">' + x[0] + '<small>' + x[1] + '</small></div></div>';
     }).join('');
@@ -47,6 +49,8 @@
       err(s3, ''); msg(s3, paidReturn ? 'Confirming your payment…' : '');
     }
     if (n === 4) {
+      $('#pv-paid-t').textContent = v.feeFree ? 'No fee in England' : 'Payment received';
+      $('#pv-paid-e').textContent = v.feeFree ? 'Free' : '$145.99 USD';
       var declined = v.review === 'declined';
       $('#pv-h4').textContent = declined ? 'Verification not completed' : 'Verification in progress';
       $('#pv-l4').textContent = declined ? ('We were not able to complete your professional verification.' + (v.reason ? ' Reason: ' + v.reason : '')) : 'You will receive notification once your verification status has been determined.';
