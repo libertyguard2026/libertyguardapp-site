@@ -318,6 +318,77 @@ body.inv-pf .home-get{display:none}
 .home-get .plan-get{margin:0 auto}.home-get .plan-store{font-size:22px;margin:0 0 16px;color:var(--fg)}
 .code-again{display:block;background:none;border:0;padding:12px 0 0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.code-again:disabled{opacity:.6;cursor:default}
 
+/* Attorney pre-verification application (approved glass design, Dec 26 2026) */
+.pva{position:relative;margin:30px auto 0;max-width:1040px;text-align:left;scroll-margin-top:96px;animation:pvIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pva-orbs{position:absolute;inset:-80px -60px;pointer-events:none;overflow:hidden;z-index:0}
+.pva-orbs i{position:absolute;border-radius:50%;filter:blur(70px)}
+.pva-orbs i:nth-child(1){width:480px;height:480px;left:0;top:0;background:radial-gradient(circle,#6d4ee8,transparent 65%);opacity:.7}
+.pva-orbs i:nth-child(2){width:420px;height:420px;right:0;top:220px;background:radial-gradient(circle,#2f6bff,transparent 65%);opacity:.5}
+.pva-orbs i:nth-child(3){width:380px;height:380px;left:36%;bottom:0;background:radial-gradient(circle,#b46cff,transparent 65%);opacity:.45}
+.pv{position:relative;z-index:1;display:grid;grid-template-columns:300px 1fr;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.55)}
+.pv-rail{padding:34px 28px;border-right:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+.pv-brand{display:flex;align-items:center;gap:10px;margin-bottom:34px}.pv-brand img{width:26px}.pv-brand b{font-weight:400;font-size:12px;letter-spacing:.28em;color:#fff}.pv-brand small{display:block;font-size:10px;letter-spacing:.22em;color:#cfc3ff;margin-top:4px}
+.pv-st{position:relative;display:flex;gap:14px;padding:0 0 30px}
+.pv-st:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:4px;width:2px;background:rgba(255,255,255,.1);border-radius:2px;transition:background .4s}
+.pv-st.done:not(:last-child)::before{background:linear-gradient(#a78bfa,#5b4fa6)}
+.pv-dot{width:36px;height:36px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#8d8aa3;transition:all .35s}
+.pv-dot svg{width:17px;height:17px}
+.pv-st.on .pv-dot{border-color:#a78bfa;color:#e9e3ff;background:rgba(167,139,250,.16);box-shadow:0 0 22px rgba(167,139,250,.45)}
+.pv-st.done .pv-dot{border-color:#5b4fa6;background:#5b4fa6;color:#fff}
+.pv-st .t{font-size:14px;color:#8d8aa3;padding-top:3px}.pv-st .t small{display:block;font-size:11.5px;color:rgba(255,255,255,.42);margin-top:4px}.pv-st.on .t{color:#fff}.pv-st.done .t{color:#d9d4ee}
+.pv-secure{margin-top:20px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);font-size:12px;line-height:1.55;color:#8d8aa3;display:flex;gap:10px}.pv-secure svg{width:16px;height:16px;flex:none;color:#cfc3ff;margin-top:1px}
+.pv-body{padding:42px 48px 44px;color:#fff}
+.pv-v{animation:pvIn .4s cubic-bezier(.2,.7,.2,1) both;padding:0;border:0;scroll-margin-top:0}
+.pv-ey{font-size:11px;letter-spacing:.24em;color:#cfc3ff;margin:0 0 12px}
+.pv-body h2{font-weight:400;font-size:30px;margin:0 0 10px;letter-spacing:-.01em;color:#fff}
+.pv-lead{color:#c9c5da;font-size:15px;line-height:1.65;margin:0 0 28px;max-width:560px}
+.pv-seg,.pv-idv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.pv-opt,.pv-doc{position:relative;cursor:pointer;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);border-radius:16px;transition:border-color .25s,background .25s,box-shadow .25s;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.pv-opt{display:flex;gap:12px;align-items:center;padding:16px}.pv-opt svg{width:20px;height:20px;color:#8d8aa3;flex:none}.pv-opt b,.pv-doc b{display:block;font-weight:400;font-size:15px;color:#fff}.pv-opt small,.pv-doc small{color:#8d8aa3;font-size:12px}
+.pv-doc{display:block;padding:20px}.pv-doc .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);color:#cfc3ff;margin-bottom:14px}.pv-doc .ic svg{width:22px;height:22px}
+.pv-opt input,.pv-doc input,.pv-ck input{position:absolute;opacity:0;width:1px;height:1px}
+.pv-opt:has(input:checked),.pv-doc:has(input:checked){background:rgba(167,139,250,.16);border-color:rgba(196,181,253,.7);box-shadow:0 0 0 1px rgba(196,181,253,.5) inset,0 0 30px rgba(167,139,250,.25)}
+.pv-opt:has(input:checked) svg{color:#cfc3ff}
+.pv-opt:has(input:focus-visible),.pv-doc:has(input:focus-visible),.pv-ck:has(input:focus-visible){outline:2px solid #a78bfa;outline-offset:2px}
+.pv-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pv-f{display:block;margin-bottom:14px}.pv-f>span{display:block;font-size:11px;letter-spacing:.14em;color:#8d8aa3;margin:0 0 8px;text-transform:uppercase}
+.pv-f input,.pv-f select,.pv-ro{width:100%;height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);color:#fff;font:15px var(--font);outline:none;transition:border-color .2s,box-shadow .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);-webkit-appearance:none;appearance:none}
+.pv-f select{background-image:linear-gradient(45deg,transparent 50%,#8d8aa3 50%),linear-gradient(135deg,#8d8aa3 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 17px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.pv-f select option{background:#15121f;color:#fff}
+.pv-f input:focus,.pv-f select:focus{border-color:#a78bfa;box-shadow:0 0 0 4px rgba(167,139,250,.18)}
+.pv-ro{display:flex;align-items:center;justify-content:space-between;color:#a9a5bd;background:rgba(255,255,255,.025)}.pv-ro em{font-style:normal;font-size:11px;color:#22c55e}
+.pv-decl{margin:8px 0 22px;display:grid;gap:10px}
+.pv-ck{position:relative;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);font-size:13.5px;line-height:1.55;color:#dcd8ea;cursor:pointer}
+.pv-ck .b{width:20px;height:20px;border-radius:7px;flex:none;margin-top:1px;border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pv-ck .b svg{width:13px;height:13px;color:#0b0716;opacity:0;transform:scale(.6);transition:all .2s}
+.pv-ck:has(input:checked) .b{background:#a78bfa;border-color:#a78bfa;box-shadow:0 0 12px rgba(167,139,250,.5)}.pv-ck:has(input:checked) .b svg{opacity:1;transform:none}
+.pv-how{display:flex;gap:10px;margin:0 0 20px}.pv-how div{flex:1;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);font-size:12.5px;color:#cfcbe0;line-height:1.5}.pv-how b{display:block;color:#cfc3ff;font-weight:400;font-size:11px;letter-spacing:.16em;margin-bottom:6px}
+.pv-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:999px;border:1px solid rgba(196,181,253,.8);background:linear-gradient(180deg,rgba(167,139,250,.28),rgba(167,139,250,.10));color:#efeaff;font:15px var(--font);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 34px rgba(167,139,250,.3);transition:transform .2s,box-shadow .25s,opacity .2s}
+.pv-go:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 44px rgba(167,139,250,.45)}.pv-go:active{transform:scale(.985)}.pv-go:disabled{opacity:.6;cursor:wait}.pv-go svg{width:17px;height:17px}
+.pv-fine{text-align:center;color:#8d8aa3;font-size:12.5px;margin:14px 0 0}
+.pv-err{color:#fca5a5;font-size:13.5px;margin:0 0 14px}.pv-msg{color:#cfc3ff;font-size:13.5px;margin:0 0 14px;line-height:1.55}
+.pv-fee{position:relative;overflow:hidden;border-radius:22px;padding:30px;margin-bottom:22px;background:linear-gradient(145deg,rgba(167,139,250,.22),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.pv-fee .amt{font-size:56px;letter-spacing:-.02em;line-height:1;color:#fff}.pv-fee .amt sup{font-size:22px;vertical-align:top;margin-right:4px;color:#cfc3ff}.pv-fee .amt span{font-size:16px;color:#8d8aa3;margin-left:8px}
+.pv-fee ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}.pv-fee li{display:flex;gap:10px;font-size:14px;color:#d6d2e6}.pv-fee li i{width:6px;height:6px;border-radius:50%;background:#a78bfa;margin-top:7px;box-shadow:0 0 8px #a78bfa;flex:none}
+.pv-fee .tag{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.16em;padding:7px 12px;border-radius:999px;border:1px solid rgba(167,139,250,.4);color:#cfc3ff}
+.pv-stripe{display:flex;align-items:center;justify-content:center;gap:8px;color:#8d8aa3;font-size:12.5px;margin:14px 0 0}.pv-stripe svg{width:14px;height:14px}
+.pv-ring{display:flex;align-items:center;gap:22px;margin:0 0 26px;padding:22px;border-radius:20px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045)}
+.pv-ring .r{width:74px;height:74px;border-radius:50%;flex:none;background:conic-gradient(#a78bfa 0 67%,rgba(255,255,255,.08) 67% 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(167,139,250,.25)}
+.pv-ring .r span{width:60px;height:60px;border-radius:50%;background:#15122a;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+.pv-ring b{display:block;font-weight:400;font-size:17px;color:#fff}.pv-ring small{color:#8d8aa3;font-size:13px}
+.pv-tl{list-style:none;margin:0;padding:0}.pv-tl li{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.08);font-size:15px;color:#fff}
+.pv-tl li em{margin-left:auto;font-style:normal;font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.11)}
+.pv-tl .ok{width:26px;height:26px;border-radius:50%;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.5);display:flex;align-items:center;justify-content:center;color:#22c55e}.pv-tl .ok svg{width:14px;height:14px}
+.pv-tl .sp{width:26px;height:26px;border-radius:50%;border:2px solid #2a2540;border-top-color:#a78bfa;animation:pvSpin 1s linear infinite}@keyframes pvSpin{to{transform:rotate(360deg)}}
+.pv-tl em.g{color:#22c55e;border-color:rgba(34,197,94,.35)}.pv-tl em.l{color:#cfc3ff;border-color:rgba(167,139,250,.4)}
+.pv-medal{width:96px;height:96px;border-radius:50%;margin:6px 0 24px;display:flex;align-items:center;justify-content:center;border:1.5px solid #a78bfa;background:radial-gradient(circle,rgba(167,139,250,.25),rgba(167,139,250,.04));box-shadow:0 0 50px rgba(167,139,250,.35)}.pv-medal svg{width:40px;height:40px;color:#efeaff}
+.pv-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(34,197,94,.4);color:#22c55e;font-size:11px;letter-spacing:.2em;margin-bottom:16px}.pv-pill i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+.pv-next{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}.pv-next div{padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);font-size:13px;color:#cfcbe0;line-height:1.5}.pv-next b{display:block;font-weight:400;color:#cfc3ff;font-size:11px;letter-spacing:.16em;margin-bottom:6px}
+@media(max-width:820px){.pv{grid-template-columns:1fr}.pv-rail{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);padding:22px 20px}.pv-brand{margin-bottom:18px}
+ .pv-steps{display:flex;gap:6px}.pv-st{flex:1;flex-direction:column;align-items:center;gap:8px;padding:0;text-align:center}.pv-st::before{display:none}.pv-st .t{font-size:11px;padding:0}.pv-st .t small{display:none}.pv-secure{display:none}
+ .pv-body{padding:28px 20px}.pv-g2,.pv-idv,.pv-seg,.pv-next{grid-template-columns:1fr}.pv-how{flex-direction:column}.pv-body h2{font-size:25px}.pv-fee .amt{font-size:46px}.pva-orbs{inset:-40px -12px}}
+@media (prefers-reduced-motion:reduce){.pva,.pv-v{animation:none}.pv-tl .sp{animation:none}}
 /* Attorney invite: Attorney Connect Network (Dec 26 2026), the Personal / Family invite layout */
 #view-invite-law .inv-step.att{max-width:none;padding:0}
 #view-invite-law:has(.att:not([hidden])){padding-top:0}
@@ -536,6 +607,39 @@ body.inv-pf .home-get{display:none}
   <div class="wrap plan-close"><h2>Take the Next Step</h2><p class="att-p">We welcome interested attorneys and law firms to begin the prelaunch verification process and take the first step toward joining the Liberty Guard Attorney Connect Network.</p><p class="att-p">By completing this process ahead of launch, you can prepare your participation in advance rather than waiting until the application becomes publicly available.</p>
     <p class="eyebrow att-begin">BEGIN YOUR PRELAUNCH VERIFICATION</p><p class="att-fee">Third-Party Professional Verification Fee: <b>$115 USD</b> (Non-Refundable)</p>
     <a class="btn plan-reg att-start" href="#">Start Pre-Verification</a>
+    <div class="pva" hidden><div class="pva-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="pv" id="pv">
+ <aside class="pv-rail"><div class="pv-brand"><img src="email-cube-outline.png" alt=""><div><b>LIBERTY GUARD</b><small>ATTORNEY CONNECT</small></div></div>
+  <div class="pv-steps" id="pv-steps"></div>
+  <div class="pv-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your details are encrypted and used only to verify your professional credentials.</div></aside>
+ <div class="pv-body">
+  <section class="pv-v" data-v="1"><p class="pv-ey">STEP 1 OF 4 · PRE-VERIFICATION</p><h2>Your professional details</h2><p class="pv-lead">Complete the preliminary application. Your credentials are checked by our designated third-party verification provider.</p>
+   <form id="pv-f1" novalidate>
+    <div class="pv-seg"><label class="pv-opt"><input type="radio" name="as" value="attorney" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span><b>Attorney</b><small>An individual lawyer</small></span></label><label class="pv-opt"><input type="radio" name="as" value="firm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg><span><b>Law firm</b><small>Your firm and its lawyers</small></span></label></div>
+    <label class="pv-f pv-firm" hidden><span>Law firm name</span><input name="firm" maxlength="160" autocomplete="organization"></label>
+    <div class="pv-g2"><label class="pv-f"><span>First name</span><input name="firstName" maxlength="80" autocomplete="given-name"></label><label class="pv-f"><span>Last name</span><input name="lastName" maxlength="80" autocomplete="family-name"></label></div>
+    <label class="pv-f"><span>Work email</span><div class="pv-ro"><span id="pv-email"></span><em>● Confirmed</em></div></label>
+    <div class="pv-g2"><label class="pv-f"><span>Country</span><select name="country" id="pv-country"><option value="">Choose</option><option>United States</option><option>United Kingdom</option></select></label><label class="pv-f"><span id="pv-region-l">State</span><select name="region" id="pv-region"></select></label></div>
+    <div class="pv-g2"><label class="pv-f"><span id="pv-bar-l">Bar or licence number</span><input name="bar" maxlength="60"></label><label class="pv-f"><span>Year admitted</span><input name="year" inputmode="numeric" maxlength="4"></label></div>
+    <label class="pv-f"><span>Bar association or regulator</span><input name="regulator" maxlength="160"></label>
+    <div class="pv-decl"><label class="pv-ck"><input type="checkbox" name="declaration"><span class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>I declare that I am authorized to practise law and that I am not suspended, disbarred or under investigation.</label><label class="pv-ck"><input type="checkbox" name="agreement"><span class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>I agree to the Professional Registration Agreement and the Attorney Verification Privacy Policy.</label></div>
+    <p class="pv-err" hidden></p><button class="pv-go" type="submit">Continue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></section>
+  <section class="pv-v" data-v="2" hidden><p class="pv-ey">STEP 2 OF 4 · PRE-VERIFICATION</p><h2>Verify your ID</h2><p class="pv-lead">A quick ID check with Didit: a photo of your ID and a short selfie. It takes about 2 minutes.</p>
+   <form id="pv-f2" novalidate>
+    <div class="pv-idv"><label class="pv-doc"><input type="radio" name="doc" value="drivers_licence" checked><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h4"/></svg></span><b>Driver's licence</b><small>Front and back</small></label><label class="pv-doc"><input type="radio" name="doc" value="passport"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><b>Passport</b><small>Photo page</small></label></div>
+    <div class="pv-how"><div><b>01 · ID</b>Take a photo of your ID</div><div><b>02 · SELFIE</b>A short live selfie</div><div><b>03 · MATCH</b>Didit compares the two</div></div>
+    <div class="pv-decl"><label class="pv-ck"><input type="checkbox" name="face"><span class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>I agree to the face check and to my ID photo being compared with it.</label></div>
+    <p class="pv-msg" hidden></p><p class="pv-err" hidden></p><button class="pv-go" type="submit">Verify my ID<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="pv-fine">You can also finish this later from the link in your email.</p></form></section>
+  <section class="pv-v" data-v="3" hidden><p class="pv-ey">STEP 3 OF 4 · PRE-VERIFICATION</p><h2>Third-party verification fee</h2><p class="pv-lead">A one-time fee of $115 USD is required to cover the costs associated with the third-party professional verification process.</p>
+   <div class="pv-fee"><span class="tag">ONE-TIME</span><div class="amt"><sup>$</sup>115<span>USD</span></div><ul><li><i></i>Professional identity and legal authorization to practise</li><li><i></i>Licensing status and professional standing</li><li><i></i>Non-refundable, as it covers the third-party verification service</li></ul></div>
+   <p class="pv-msg" hidden></p><p class="pv-err" hidden></p><button class="pv-go" type="button" id="pv-pay">Pay $115 USD<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="pv-stripe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure payment by Stripe. Liberty Guard never sees your card details.</p></section>
+  <section class="pv-v" data-v="4" hidden><p class="pv-ey">STEP 4 OF 4 · PRE-VERIFICATION</p><h2 id="pv-h4">Verification in progress</h2><p class="pv-lead" id="pv-l4">You will receive notification once your verification status has been determined.</p>
+   <div class="pv-ring"><div class="r"><span>2/3</span></div><div><b>Almost there</b><small>Your licence and professional standing are being reviewed.</small></div></div>
+   <ul class="pv-tl"><li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Identity verified<em class="g">Didit</em></li><li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Payment received<em class="g">$115 USD</em></li><li><span class="sp"></span>Licence and professional standing<em class="l">In review</em></li></ul></section>
+  <section class="pv-v" data-v="5" hidden><div class="pv-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="pv-pill"><i></i>APPROVED</div><h2>You're on the prelaunch waiting list.</h2><p class="pv-lead">Your approved status will be maintained in preparation for the official application launch. When Liberty Guard launches, you'll receive instructions to download the application and access the Attorney Portal.</p>
+   <div class="pv-next"><div><b>VERIFIED</b>Identity, licence and standing</div><div><b>WAITING LIST</b>Your place is secured</div><div><b>AT LAUNCH</b>Download the app and activate</div></div></section>
+ </div>
+</div></div>
     <div class="att-code" hidden>
     <div class="card" id="law-link-card" style="max-width:620px">
       <h3>Get your app code</h3>
@@ -1093,5 +1197,5 @@ window.LGRegions=function(country,region,label){
 })();
 
 </script>
-<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.att-start');if(!b)return;e.preventDefault();var c=document.querySelector('.att-code');if(c){c.hidden=false;c.scrollIntoView({behavior:'smooth',block:'start'})}});</script>
+<script src="/attorney-prev.js" defer></script>
 </body></html>
