@@ -1,5 +1,5 @@
 /* Attorney Connect prelaunch pre-verification (approved glass design, Dec 26 2026).
-   1 Details → 2 Didit ID check → 3 $115 USD fee (Stripe) → 4 Review → 5 Approved waiting list.
+   1 Details → 2 Didit ID check → 3 $145.99 USD fee (Stripe) → 4 Review → 5 Approved waiting list.
    Works with the website server at api.libertyguardapp.com/api/attorney/. */
 (function () {
   var API = 'https://api.libertyguardapp.com/api/attorney/';
@@ -12,7 +12,7 @@
   function $(s, r) { return (r || wrap).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || wrap).querySelectorAll(s)); }
 
-  var NAMES = [['Details', 'Professional information'], ['Verify ID', 'Photo ID and selfie'], ['Fee', '$115 USD, one-time'], ['Review', 'Licence and standing']];
+  var NAMES = [['Details', 'Professional information'], ['Verify ID', 'Photo ID and selfie'], ['Fee', '$145.99 USD, one-time'], ['Review', 'Licence and standing']];
   var IC = ['<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>', '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h4"/>', '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'];
   var CHK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 
