@@ -72,10 +72,10 @@
     if (S.pass && S.email) refresh();
     else {
       show(1);
-      var email = (sec.querySelector('.inv-to') || {}).textContent || '';
+      var email = '', t = '';
+      try { email = sessionStorage.getItem('lg_inv_email') || ''; t = sessionStorage.getItem('lg_inv') || ''; } catch (e) {}
       $('#pv-email').textContent = email;
-      var invPass = ''; try { invPass = sessionStorage.getItem('lg_inv_pass') || ''; } catch (e) {}
-      if (!email || !invPass) err($('.pv-v[data-v="1"]'), 'Please confirm your work email again to start your pre-verification.');
+      if (!email || !t) err($('.pv-v[data-v="1"]'), 'Please open the link or QR code in your invitation email to start your pre-verification.');
     }
     if (scroll) setTimeout(function () { wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
   }
@@ -94,8 +94,8 @@
   f1.addEventListener('submit', function (e) {
     e.preventDefault();
     var s1 = $('.pv-v[data-v="1"]'); err(s1, '');
-    var t = '', invPass = '';
-    try { t = sessionStorage.getItem('lg_inv') || ''; invPass = sessionStorage.getItem('lg_inv_pass') || ''; } catch (x) {}
+    var t = '';
+    try { t = sessionStorage.getItem('lg_inv') || ''; } catch (x) {}
     var F = {
       as: f1.as.value, firm: f1.firm.value.trim(), firstName: f1.firstName.value.trim(), lastName: f1.lastName.value.trim(),
       country: f1.country.value, region: f1.region.value, bar: f1.bar.value.trim(), year: f1.year.value.trim(), regulator: f1.regulator.value.trim()
@@ -108,7 +108,7 @@
     if (!F.regulator) return err(s1, 'Please enter your bar association or regulator.');
     if (!f1.declaration.checked || !f1.agreement.checked) return err(s1, 'Please tick both boxes to continue.');
     var b = $('.pv-go', f1); busy(b, true, 'Saving…');
-    post('start', { t: t, pass: invPass, fields: F, declaration: true, agreement: true }).then(function (v) {
+    post('start', { t: t, fields: F, declaration: true, agreement: true }).then(function (v) {
       busy(b, false);
       S = { email: v.email, pass: v.pass }; save();
       render(v); wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });

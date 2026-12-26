@@ -577,25 +577,7 @@ body.inv .foot .flinks a.pub{display:none}
   <div class="inv-step" data-step="1">
     <p class="eyebrow">PRIVATE INVITATION</p>
     <h1 class="inv-h">You're invited to Liberty Guard</h1>
-    <p class="sub">This private invitation is for attorneys and law firms invited by Liberty Guard. Confirm your work email to continue.</p>
-    <form class="inv-form" data-kind="law" novalidate>
-      <label for="inv-email-law">Work email<input id="inv-email-law" type="email" autocomplete="email" placeholder="name@yourorganization.org"></label>
-      <p class="org-err" hidden></p>
-      <button class="btn" type="submit">Send my code</button>
-      <p class="lockline">Single use. Expires 30 days after it was sent.</p>
-    </form>
-  </div>
-  <div class="inv-step" data-step="2" hidden>
-    <p class="eyebrow">CHECK YOUR EMAIL</p>
-    <h1 class="inv-h">Enter your code</h1>
-    <p class="sub">We sent a 6-digit code to <span class="inv-to"></span>. It expires in 10 minutes.</p>
-    <form class="code-form" data-kind="law" novalidate>
-      <label for="inv-code-law" class="sr">6-digit code</label>
-      <input id="inv-code-law" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
-      <p class="org-err" hidden></p>
-      <button class="btn" type="submit">Continue</button>
-      <button class="code-again" type="button">Send a new code</button>
-    </form>
+    <p class="sub" id="law-open-msg">Opening your invitation…</p>
   </div>
 </div>
   <div class="inv-step plan fam att" data-step="3" hidden>
@@ -621,7 +603,7 @@ body.inv .foot .flinks a.pub{display:none}
     <div class="pv-seg"><label class="pv-opt"><input type="radio" name="as" value="attorney" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span><b>Attorney</b><small>An individual lawyer</small></span></label><label class="pv-opt"><input type="radio" name="as" value="firm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg><span><b>Law firm</b><small>Your firm and its lawyers</small></span></label></div>
     <label class="pv-f pv-firm" hidden><span>Law firm name</span><input name="firm" maxlength="160" autocomplete="organization"></label>
     <div class="pv-g2"><label class="pv-f"><span>First name</span><input name="firstName" maxlength="80" autocomplete="given-name"></label><label class="pv-f"><span>Last name</span><input name="lastName" maxlength="80" autocomplete="family-name"></label></div>
-    <label class="pv-f"><span>Work email</span><div class="pv-ro"><span id="pv-email"></span><em>● Confirmed</em></div></label>
+    <label class="pv-f"><span>Work email</span><div class="pv-ro"><span id="pv-email"></span></div></label>
     <div class="pv-g2"><label class="pv-f"><span>Country</span><select name="country" id="pv-country"><option value="">Choose</option><option>United States</option><option>United Kingdom</option></select></label><label class="pv-f"><span id="pv-region-l">State</span><select name="region" id="pv-region"></select></label></div>
     <div class="pv-g2"><label class="pv-f"><span id="pv-bar-l">Bar or licence number</span><input name="bar" maxlength="60"></label><label class="pv-f"><span>Year admitted</span><input name="year" inputmode="numeric" maxlength="4"></label></div>
     <label class="pv-f"><span>Bar association or regulator</span><input name="regulator" maxlength="160"></label>
@@ -861,7 +843,7 @@ window.LGRegions=function(country,region,label){
   try{var qs=new URLSearchParams(location.search).get('invite');if(qs&&/^[0-9a-f]{64}$/.test(qs)){INV.t=qs;sessionStorage.setItem('lg_inv',qs);history.replaceState(null,'',location.pathname+location.hash)}else{INV.t=sessionStorage.getItem('lg_inv')||''}INV.pass=sessionStorage.getItem('lg_inv_pass')||''}catch(e){}
   function call(what,data){data.t=INV.t;return fetch(API+what,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j})},function(){throw new Error("We couldn't connect. Please check your internet and try again.")})}
   function curForm(){var v=views[(location.hash||'').slice(1)];return v?v.querySelector('.inv-form'):null}
-  if(INV.t)call('check',{}).then(function(j){if(location.hash.slice(1)!==j.page)location.hash=j.page},function(e){var f=curForm();if(f)err(f,e.message)});
+  if(INV.t)call('check',{}).then(function(j){if(location.hash.slice(1)!==j.page)location.hash=j.page;if(j.kind==='law'){try{sessionStorage.setItem('lg_inv_email',j.email||'')}catch(x){}var ls=document.getElementById('view-invite-law');step(ls,3);window.dispatchEvent(new Event('lg-law-open'))}},function(e){var f=curForm();if(f)err(f,e.message);var m=document.getElementById('law-open-msg');if(m)m.textContent=e.message});else{var lm=document.getElementById('law-open-msg');if(lm)lm.textContent='This page opens from the link or QR code in your invitation email.'}
   function busy(b,on,label){if(!b)return;if(on){b._t=b.textContent;b.textContent=label;b.disabled=true}else{b.textContent=b._t||b.textContent;b.disabled=false}}
   [].forEach.call(document.querySelectorAll('.inv-form'),function(f){
     f.addEventListener('submit',function(e){e.preventDefault();var sec=f.closest('.invite'),v=f.querySelector('input').value.trim();
