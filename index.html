@@ -910,8 +910,8 @@ window.LGRegions=function(country,region,label){
 </script>
 <script>
 (function(){
-  var P={US:{personal:'US$9.99',family:'US$24.99',attorney:'US$59.99',firm:'US$199.99','np-m':'US$249.99','np-y':'US$2,499.99','da-m':'US$499.99','da-y':'US$4,999.99',n:'US dollars'},
-         UK:{personal:'\u00a37.99',family:'\u00a319.99',attorney:'\u00a349.99',firm:'\u00a3159.99','np-m':'\u00a3199.99','np-y':'\u00a31,999.99','da-m':'\u00a3399.99','da-y':'\u00a33,999.99',n:'pounds sterling'}};
+  var P={US:{personal:'US$14.99',family:'US$24.99',attorney:'US$59.99',firm:'US$199.99','np-m':'US$249.99','np-y':'US$2,499.99','da-m':'US$499.99','da-y':'US$4,999.99',n:'US dollars'},
+         UK:{personal:'\u00a314.99',family:'\u00a319.99',attorney:'\u00a349.99',firm:'\u00a3159.99','np-m':'\u00a3199.99','np-y':'\u00a31,999.99','da-m':'\u00a3399.99','da-y':'\u00a33,999.99',n:'pounds sterling'}};
   var r='US',tz='';
   try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
   if(/^Europe\/(London|Belfast)$/.test(tz)||/^Europe\/(Guernsey|Jersey|Isle_of_Man)$/.test(tz))r='UK';
