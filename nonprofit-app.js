@@ -1,17 +1,17 @@
 /* Nonprofit Community Partnership registration (approved design, Dec 27 2026).
-   1 Organization → 2 Didit: organization (KYB) then the representative's ID → 3 Confirmed automatically → 4 Invite packet.
+   1 Organization → 2 $10.00 USD fee (Stripe) → 3 Didit: organization (KYB) then the representative's ID, confirmed automatically → 4 Invite packet.
    Works with the website server at api.libertyguardapp.com/api/nonprofit/. */
 (function () {
   var API = 'https://api.libertyguardapp.com/api/nonprofit/';
   var sec = document.getElementById('view-invite-nonprofit'); if (!sec) return;
   var wrap = sec.querySelector('.npa'); if (!wrap) return;
-  var KEY = 'lg_np', S = {}, poll = null;
+  var KEY = 'lg_np', S = {}, poll = null, paidReturn = false;
   try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function $(s, r) { return (r || wrap).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || wrap).querySelectorAll(s)); }
-  var NAMES = [['Organization', 'Your details'], ['Verification', 'Didit KYB and ID'], ['Confirmed', 'Automatic'], ['Invite packet', 'Flyers and QR codes']];
-  var IC = ['<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/>', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'];
+  var NAMES = [['Organization', 'Your details'], ['Fee', '$10.00 USD, one-time'], ['Verification', 'Didit KYB and ID'], ['Invite packet', 'Flyers and QR codes']];
+  var IC = ['<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/>', '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'];
   var CHK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
   function show(n) {
     $('#np-steps').innerHTML = NAMES.map(function (x, i) {
@@ -31,8 +31,14 @@
   function render(v) {
     clearTimeout(poll);
     if (v.step === 4 && v.packet) return packet(v);
-    show(2);
-    var s2 = $('.pv-v[data-v="2"]'), btn = $('#np-verify');
+    if (v.step === 2) {
+      show(2); var sf = $('.pv-v[data-v="2"]'); err(sf, ''); msg(sf, paidReturn ? 'Confirming your payment…' : '');
+      if (paidReturn) poll = setTimeout(refresh, 3000);
+      return;
+    }
+    paidReturn = false;
+    show(3);
+    var s2 = $('.pv-v[data-v="3"]'), btn = $('#np-verify');
     err(s2, ''); msg(s2, '');
     var kyb = v.kyb, id = v.id;
     $$('.np-how div', s2).forEach(function (d) { d.classList.remove('on', 'done'); });
@@ -78,7 +84,7 @@
   // Resume link from the email: ?np=<pass>&e=<email>#invite-nonprofit
   try {
     var q = new URLSearchParams(location.search), rp = q.get('np'), re = q.get('e');
-    if (rp && /^[0-9a-f]{64}$/.test(rp) && re) { S = { pass: rp, email: re.toLowerCase() }; save(); ['np', 'e', 'v'].forEach(function (k) { q.delete(k); }); var rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); }
+    if (rp && /^[0-9a-f]{64}$/.test(rp) && re) { S = { pass: rp, email: re.toLowerCase() }; save(); paidReturn = q.get('paid') === '1'; ['np', 'e', 'v', 'paid'].forEach(function (k) { q.delete(k); }); var rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); }
   } catch (e) {}
   window.addEventListener('lg-np-open', function () { if (!S.pass) open(); });
   open();
@@ -106,10 +112,15 @@
   var f2 = document.getElementById('np-f2');
   f2.addEventListener('submit', function (e) {
     e.preventDefault();
-    var s2 = $('.pv-v[data-v="2"]'), btn = $('#np-verify');
+    var s2 = $('.pv-v[data-v="3"]'), btn = $('#np-verify');
     if (!f2.consent.checked) return err(s2, 'Please agree to the Didit checks first.');
     err(s2, ''); busy(btn, true, 'Opening Didit… ');
     post('verify', { email: S.email, pass: S.pass, consent: true }).then(function (j) { location.href = j.url; }, function (x) { busy(btn, false); err(s2, x.message); });
+  });
+  $('#np-pay').addEventListener('click', function () {
+    var sf = $('.pv-v[data-v="2"]'), btn = $('#np-pay');
+    err(sf, ''); busy(btn, true, 'Opening secure payment… ');
+    post('pay', { email: S.email, pass: S.pass }).then(function (j) { location.href = j.url; }, function (x) { busy(btn, false); err(sf, x.message); });
   });
   $('#np-copy').addEventListener('click', function () {
     var t = $('#np-link').textContent, m = $('#np-copied');
